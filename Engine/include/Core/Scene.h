@@ -15,7 +15,7 @@ public:
 
     void Awake() const;
     void Start() const;
-    void Update(float _delta_time) const;
+    virtual void Update(float _delta_time) const;
 
     void PreRender() const;
     void Render(sf::RenderWindow* _window) const;

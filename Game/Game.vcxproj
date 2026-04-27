@@ -107,11 +107,13 @@
     <ClCompile Include="EnemyComponent.cpp" />
     <ClCompile Include="EnemyS.cpp" />
     <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="GemComponent.cpp" />
     <ClCompile Include="GridRenderer.cpp" />
     <ClCompile Include="HUDComponent.cpp" />
     <ClCompile Include="include\Demo\Tile.cpp" />
     <ClCompile Include="BulletHellSceneS.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Match3Scene.cpp" />
     <ClCompile Include="MenuScene.cpp" />
     <ClCompile Include="ProjectileComponent.cpp" />
     <ClCompile Include="Scenes\Demo\DemoScene.cpp" />
@@ -136,10 +138,12 @@
     <ClInclude Include="EnemyComponent.h" />
     <ClInclude Include="EnemyS.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="GemComponent.h" />
     <ClInclude Include="GridRenderer.h" />
     <ClInclude Include="HUDComponent.h" />
     <ClInclude Include="include\Demo\Player.h" />
     <ClInclude Include="include\Demo\Tile.h" />
+    <ClInclude Include="Match3Scene.h" />
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="ProjectileComponent.h" />
     <ClInclude Include="Scenes\Demo\DemoScene.h" />

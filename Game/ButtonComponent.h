@@ -1,7 +1,7 @@
 #pragma once
 #include "Core/Component.h"
 
-enum class ButtonTarget { TowerDefense, BulletHell };
+enum class ButtonTarget { TowerDefense, BulletHell, Match3 };
 
 class ButtonComponent : public Component
 {

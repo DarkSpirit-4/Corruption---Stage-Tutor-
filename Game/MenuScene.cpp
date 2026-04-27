@@ -6,6 +6,7 @@ MenuScene::MenuScene() : Scene("MenuScene")
 {
     CreateButton("Play TD", Maths::Vector2f(200, 200), ButtonTarget::TowerDefense);
     CreateButton("Play Bullet Hell", Maths::Vector2f(200, 320), ButtonTarget::BulletHell);
+    CreateButton("Play Match 3", Maths::Vector2f(200, 440), ButtonTarget::Match3);
 }
 
 void MenuScene::CreateButton(const std::string& name,
