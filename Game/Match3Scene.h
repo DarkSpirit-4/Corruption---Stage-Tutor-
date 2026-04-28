@@ -13,23 +13,17 @@ namespace Match3
     class Match3Scene : public Scene
     {
     public:
-        // Constructeur initialisant la grille
         Match3Scene();
 
-        // Update appelé par le moteur (le virtual doit être dans Scene.h)
         void Update(float _delta_time) const override;
 
     private:
-        // Initialisation de la grille au démarrage
         void InitializeGrid();
 
-        // Gère l'échange de deux gemmes et la vérification de match
         void SwapGems(int x1, int y1, int x2, int y2) const;
 
-        // Détecte les lignes de 3 ou plus (et les détruit si _destroy est vrai)
         bool CheckMatches(bool _destroy) const;
 
-        // Fait descendre les gemmes et remplit les vides (Nouvelle méthode !)
         void ApplyGravity() const;
 
         // Paramètres de la grille
@@ -39,9 +33,11 @@ namespace Match3
         float m_spacing = 4.0f;
         Maths::Vector2f m_startPos = { 200.0f, 50.0f };
 
-        // Variables d'état (mutable car modifiées dans des méthodes const)
+        // Variables d'état
         mutable std::vector<std::vector<GemData>> m_grid;
         mutable class GameObject* m_firstSelected = nullptr;
         mutable int m_selX = -1, m_selY = -1;
     };
 }
+
+//Test
