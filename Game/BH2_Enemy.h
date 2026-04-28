@@ -13,4 +13,4 @@ namespace BulletHell2 {
         float speed = 100.0f;
     };
 
-} // namespace BulletHell2
+}

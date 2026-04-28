@@ -17,4 +17,4 @@ namespace BulletHell2 {
         const int maxShots = 3;
     };
 
-} // namespace BulletHell2
+}

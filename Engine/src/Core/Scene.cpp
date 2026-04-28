@@ -28,9 +28,9 @@ void Scene::Start() const
 
 void Scene::Update(const float _delta_time) const
 {
-    for (const auto& game_object : gameObjects)
+    for (size_t i = 0; i < gameObjects.size(); ++i)
     {
-        game_object->Update(_delta_time);
+        gameObjects[i]->Update(_delta_time);
     }
 }
 

@@ -17,4 +17,4 @@ namespace BulletHell2 {
         float laserTimer = 0.0f;
     };
 
-} // namespace BulletHell2
+}

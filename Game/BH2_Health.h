@@ -17,4 +17,4 @@ namespace BulletHell2 {
         bool isInvulnerable = false;
     };
 
-} // namespace BulletHell2
+}

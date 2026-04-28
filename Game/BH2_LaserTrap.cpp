@@ -89,4 +89,4 @@ namespace BulletHell2 {
         }
     }
 
-} // namespace BulletHell2
+}

@@ -24,4 +24,4 @@ namespace BulletHell2 {
         const float enemyRate = 4.f;
     };
 
-} // namespace BulletHell2
+}

@@ -63,9 +63,13 @@ void GameObject::Start() const
 
 void GameObject::Update(const float _delta_time) const
 {
-    for (const auto& component : components)
+    // Utiliser un index i permet de survivre si on ajoute un composant pendant la boucle
+    for (size_t i = 0; i < components.size(); ++i)
     {
-        component->Update(_delta_time);
+        if (components[i])
+        {
+            components[i]->Update(_delta_time);
+        }
     }
 }
 

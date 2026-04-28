@@ -15,4 +15,4 @@ namespace BulletHell2 {
         bool isDangerouslyActive = false;
     };
 
-} // namespace BulletHell2
+}

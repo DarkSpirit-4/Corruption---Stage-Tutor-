@@ -23,4 +23,4 @@ namespace BulletHell2 {
         void SwitchPhase(BH2_GamePhase newPhase);
     };
 
-} // namespace BulletHell2
+}

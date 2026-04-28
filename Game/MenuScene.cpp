@@ -7,7 +7,7 @@ MenuScene::MenuScene() : Scene("MenuScene")
     CreateButton("Play TD", Maths::Vector2f(200, 150), ButtonTarget::TowerDefense);
     CreateButton("Play Bullet Hell", Maths::Vector2f(200, 250), ButtonTarget::BulletHell);
     CreateButton("Play Match 3", Maths::Vector2f(200, 350), ButtonTarget::Match3);
-    CreateButton("Play Bullet Hell 2", Maths::Vector2f(200, 450), ButtonTarget::BulletHell2);
+    CreateButton("Play Bullet Hell 2", Maths::Vector2f(600, 150), ButtonTarget::BulletHell2);
 }
 
 void MenuScene::CreateButton(const std::string& name,

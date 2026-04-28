@@ -11,4 +11,4 @@ namespace BulletHell2 {
         void Update(float dt) override;
     };
 
-} // namespace BulletHell2
+}

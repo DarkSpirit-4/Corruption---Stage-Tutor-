@@ -14,21 +14,24 @@ namespace BulletHell2 {
         {
             invulnerabilityTimer -= _deltaTime;
 
-            // Clignotement : on alterne Enable/Disable du SpriteRenderer
             auto* renderer = GetOwner()->GetComponent<SpriteRenderer>();
             if (renderer)
             {
+
                 if (static_cast<int>(invulnerabilityTimer * 10) % 2 == 0)
-                    renderer->Disable();
+                {
+                    renderer->color = sf::Color(255, 255, 255, 100);
+                }
                 else
-                    renderer->Enable();
+                {
+                    renderer->color = sf::Color::White;
+                }
             }
 
             if (invulnerabilityTimer <= 0.0f)
             {
                 isInvulnerable = false;
-                // S'assurer que le renderer est bien réactivé
-                if (renderer) renderer->Enable();
+                if (renderer) renderer->color = sf::Color::White;
             }
         }
     }
@@ -36,6 +39,7 @@ namespace BulletHell2 {
     void BH2_Health::TakeDamage(int _amount)
     {
         if (isInvulnerable) return;
+
         currentHealth -= _amount;
         std::cout << GetOwner()->GetName() << " blesse ! Vie : " << currentHealth << std::endl;
 
@@ -70,4 +74,4 @@ namespace BulletHell2 {
         }
     }
 
-} // namespace BulletHell2
+}

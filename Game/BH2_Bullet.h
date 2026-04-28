@@ -18,4 +18,4 @@ namespace BulletHell2 {
         const float maxLifetime = 5.0f;
     };
 
-} // namespace BulletHell2
+}

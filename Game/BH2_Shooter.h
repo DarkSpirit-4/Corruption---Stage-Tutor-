@@ -14,4 +14,4 @@ namespace BulletHell2 {
         float timer = 0.0f;
     };
 
-} // namespace BulletHell2
+}

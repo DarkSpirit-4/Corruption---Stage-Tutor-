@@ -14,7 +14,7 @@ public:
     virtual ~Scene() = default;
 
     void Awake() const;
-    void Start() const;
+    virtual void Start() const;
     virtual void Update(float _delta_time) const;
 
     void PreRender() const;

@@ -43,13 +43,9 @@ void RectangleShapeRenderer::OnDebug()
 {
     ARenderedComponent::OnDebug();
 
-    //sf::FloatRect bounds = shape->getGlobalBounds();
-
     const auto min = static_cast<Maths::Vector2f>(shape->getPosition());
     const auto size = static_cast<Maths::Vector2f>(shape->getSize());
     const Maths::Vector2f max = min + size;
-
-    //const ImU32 col = ImGuiUtilities::Red;
 
     ImGui::GetBackgroundDrawList()->AddRect(static_cast<ImVec2>(min), static_cast<ImVec2>(max), ImU32(0));
 
