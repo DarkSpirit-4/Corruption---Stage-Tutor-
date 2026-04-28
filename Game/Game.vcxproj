@@ -96,6 +96,16 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BaseTowerComponent.cpp" />
+    <ClCompile Include="BH2_Asteroid.cpp" />
+    <ClCompile Include="BH2_AsteroidSpawner.cpp" />
+    <ClCompile Include="BH2_Bullet.cpp" />
+    <ClCompile Include="BH2_BulletHellSpawner.cpp" />
+    <ClCompile Include="BH2_Enemy.cpp" />
+    <ClCompile Include="BH2_EnemyShooter.cpp" />
+    <ClCompile Include="BH2_GameManager.cpp" />
+    <ClCompile Include="BH2_Health.cpp" />
+    <ClCompile Include="BH2_LaserTrap.cpp" />
+    <ClCompile Include="BH2_Shooter.cpp" />
     <ClCompile Include="BHCollisionSystem.cpp" />
     <ClCompile Include="BHGameState.cpp" />
     <ClCompile Include="BHHUD.cpp" />
@@ -127,10 +137,22 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BaseTowerComponent.h" />
+    <ClInclude Include="BH2_Asteroid.h" />
+    <ClInclude Include="BH2_AsteroidSpawner.h" />
+    <ClInclude Include="BH2_Bullet.h" />
+    <ClInclude Include="BH2_BulletHellSpawner.h" />
+    <ClInclude Include="BH2_Enemy.h" />
+    <ClInclude Include="BH2_EnemyShooter.h" />
+    <ClInclude Include="BH2_GameManager.h" />
+    <ClInclude Include="BH2_Health.h" />
+    <ClInclude Include="BH2_LaserTrap.h" />
+    <ClInclude Include="BH2_Player.h" />
+    <ClInclude Include="BH2_Shooter.h" />
     <ClInclude Include="BHCollisionSystem.h" />
     <ClInclude Include="BHGameState.h" />
     <ClInclude Include="BHHUD.h" />
     <ClInclude Include="BHWaveManager.h" />
+    <ClInclude Include="BulletHell2Scene.h" />
     <ClInclude Include="BulletS.h" />
     <ClInclude Include="ButtonComponent.h" />
     <ClInclude Include="CellType.h" />

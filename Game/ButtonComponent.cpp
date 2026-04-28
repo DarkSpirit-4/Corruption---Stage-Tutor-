@@ -5,6 +5,7 @@
 #include "TowerDefenseScene.h"
 #include "BulletHellSceneS.h"
 #include "Match3Scene.h"
+#include "BulletHell2Scene.h"
 #include "InputModule.h"
 
 void ButtonComponent::Update(float dt)
@@ -33,6 +34,8 @@ void ButtonComponent::OnClick()
         sceneModule->SetScene<BulletHell::BulletHellSceneS>();
     else if (target == ButtonTarget::Match3)
         sceneModule->SetScene<Match3::Match3Scene>();
+    else if (target == ButtonTarget::BulletHell2)
+        sceneModule->SetScene<BulletHell2::BulletHell2Scene>();
     else
         sceneModule->SetScene<TowerDefence::TowerDefenseScene>();
 }

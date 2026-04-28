@@ -22,6 +22,9 @@
     <Filter Include="Clicker">
       <UniqueIdentifier>{6470955a-c6f0-495a-b3f3-4129bdfc1c82}</UniqueIdentifier>
     </Filter>
+    <Filter Include="BulletHell2">
+      <UniqueIdentifier>{8d0e7ef1-251a-4b0d-8dec-b34a4907ffb4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -111,6 +114,36 @@
     <ClCompile Include="GemComponent.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BH2_Asteroid.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_AsteroidSpawner.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_Bullet.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_BulletHellSpawner.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_Enemy.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_EnemyShooter.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_GameManager.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_Health.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_LaserTrap.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="BH2_Shooter.cpp">
+      <Filter>BulletHell2</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Demo\Player.h">
@@ -199,6 +232,42 @@
     </ClInclude>
     <ClInclude Include="GemComponent.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Asteroid.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_AsteroidSpawner.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Bullet.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_BulletHellSpawner.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Enemy.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_EnemyShooter.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_GameManager.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Health.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_LaserTrap.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Player.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BH2_Shooter.h">
+      <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletHell2Scene.h">
+      <Filter>BulletHell2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
