@@ -17,21 +17,20 @@ namespace TowerDefense2 {
         CreateGameObject("Spawner")->CreateComponent<EnemySpawnerT>();
         CreateGameObject("Base")->CreateComponent<BaseT>();
 
-        // ? Placement géré par un composant, comme ButtonComponent
         CreateGameObject("PlacementManager")->CreateComponent<PlacementComponent>();
 
         if (assets) {
             auto createIcon = [&](const std::string& name, float x, const std::string& texPath, float scale = 1.0f) {
                 GameObject* icon = CreateGameObject(name);
                 icon->SetPosition(Maths::Vector2f(x, 700.f));
-                icon->SetScale(Maths::Vector2f(scale, scale)); // ? Scale configurable
+                icon->SetScale(Maths::Vector2f(scale, scale));
                 Texture* tex = assets->GetAsset<Texture>(texPath);
                 if (!tex) tex = assets->LoadAsset<Texture>(texPath);
                 if (tex) icon->CreateComponent<SpriteRenderer>(tex);
                 };
 
-            createIcon("IconBasic", 100.f, "towerDefense_tile250.png", 0.5f); // ? Ajuste ce float
-            createIcon("IconAA", 200.f, "towerDefense_tile205.png", 1.f); // ? Et celui-ci
+            createIcon("IconBasic", 100.f, "towerDefense_tile250.png", 0.5f);
+            createIcon("IconAA", 200.f, "towerDefense_tile205.png", 1.f);
 
             std::cout << "[TD2] Scene initialisee." << std::endl;
         }

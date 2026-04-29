@@ -41,7 +41,7 @@ namespace TowerDefense2 {
 
         if (!input->GetMouseButtonDown(sf::Mouse::Button::Left)) return;
 
-        // --- ÉTAPE A : SÉLECTION ---
+        // SÉLECTION
         if (!m_isHoldingTurret) {
             if (worldPos.y >= 660.0f && worldPos.y <= 740.0f) {
                 if (worldPos.x >= 60.0f && worldPos.x <= 140.0f) {
@@ -58,7 +58,7 @@ namespace TowerDefense2 {
             return;
         }
 
-        // --- ÉTAPE B : PLACEMENT ---
+        // PLACEMENT
         if (worldPos.y >= 650.0f) return;
 
         int gx = static_cast<int>(std::floor(worldPos.x / 64.0f));
@@ -79,11 +79,10 @@ namespace TowerDefense2 {
         );
         turret->SetPosition(Maths::Vector2f(gx * 64.0f + 32.0f, gy * 64.0f + 32.0f));
 
-        // ? Taille différente selon le type
         if (m_selectedType == TurretType::BASIC)
-            turret->SetScale(Maths::Vector2f(0.5f, 0.5f)); // ? Ajuste pour BASIC
+            turret->SetScale(Maths::Vector2f(0.5f, 0.5f));
         else
-            turret->SetScale(Maths::Vector2f(1.f, 1.f)); // ? Ajuste pour ANTI_TANK
+            turret->SetScale(Maths::Vector2f(1.f, 1.f));
 
         TurretT* tComp = turret->CreateComponent<TurretT>();
         tComp->SetType(m_selectedType);
@@ -101,4 +100,4 @@ namespace TowerDefense2 {
         std::cout << "[GAME] Tourelle posee en " << gx << ":" << gy << std::endl;
     }
 
-} // namespace TowerDefense2
+}

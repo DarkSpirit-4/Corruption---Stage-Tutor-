@@ -9,4 +9,4 @@ namespace TowerDefense2 {
         virtual ~TowerDefense2Scene() override = default;
     };
 
-} // namespace TowerDefense2
+}

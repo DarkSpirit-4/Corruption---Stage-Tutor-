@@ -28,6 +28,9 @@
     <Filter Include="TowerDefense2">
       <UniqueIdentifier>{e9a4324c-9616-4527-8ea9-26db8e7b4c6c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Clicker2">
+      <UniqueIdentifier>{36218aff-5ef2-4c9d-af54-65139ec78043}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">

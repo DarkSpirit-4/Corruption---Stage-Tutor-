@@ -8,25 +8,21 @@
 
 // Scènes
 #include "TowerDefenseScene.h"
-#include "TowerDefense2Scene.h" // Ta nouvelle scène
+#include "TowerDefense2Scene.h"
 #include "BulletHellSceneS.h"
 #include "Match3Scene.h"
 #include "BulletHell2Scene.h"
 
-// Respect de la signature du moteur : const float _delta_time
 void ButtonComponent::Update(const float _delta_time)
 {
-    // Récupération de la position via le module Input
     Maths::Vector2i mousePosI = InputModule::GetMousePosition();
     sf::Vector2f mousePosF(static_cast<float>(mousePosI.x), static_cast<float>(mousePosI.y));
 
-    // Récupération des données de l'Owner
     sf::Vector2f pos(GetOwner()->GetPosition().x, GetOwner()->GetPosition().y);
     sf::Vector2f size(GetOwner()->GetScale().x, GetOwner()->GetScale().y);
 
     sf::FloatRect bounds(pos, size);
 
-    // Utilisation de la signature exacte sf::Mouse::Button::Left
     if (InputModule::GetMouseButtonDown(sf::Mouse::Button::Left))
     {
         if (bounds.contains(mousePosF))
@@ -55,7 +51,6 @@ void ButtonComponent::OnClick()
 
         sceneModule->SetScene<TowerDefense2::TowerDefense2Scene>();
     }
-    // CAS 2 : Bullet Hell 2 (800x800)
     else if (target == ButtonTarget::BulletHell2)
     {
         windowModule->SetSize(Maths::Vector2u(800, 800));
@@ -67,7 +62,6 @@ void ButtonComponent::OnClick()
 
         sceneModule->SetScene<BulletHell2::BulletHell2Scene>();
     }
-    // CAS 3 : Autres scènes (Taille par défaut)
     else
     {
         windowModule->SetSize(Maths::Vector2u(1000, 650));
@@ -81,7 +75,7 @@ void ButtonComponent::OnClick()
             sceneModule->SetScene<BulletHell::BulletHellSceneS>();
         else if (target == ButtonTarget::Match3)
             sceneModule->SetScene<Match3::Match3Scene>();
-        else // TowerDefense classique
+        else
             sceneModule->SetScene<TowerDefence::TowerDefenseScene>();
     }
 }

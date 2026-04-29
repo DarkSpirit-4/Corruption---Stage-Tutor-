@@ -40,13 +40,10 @@ namespace TowerDefense2 {
             EnemyT* enemy = objPtr->GetComponent<EnemyT>();
             if (!enemy) continue;
 
-            // --- FILTRES DE CIBLAGE ---
-            // ANTI_TANK (AA) : vise uniquement les PLANE
             if (m_type == TurretType::ANTI_TANK && enemy->GetType() != EnemyType::PLANE) continue;
-            // BASIC : ignore les PLANE
+
             if (m_type == TurretType::BASIC && enemy->GetType() == EnemyType::PLANE) continue;
 
-            // --- DISTANCE (comparaison sur carré pour éviter sqrt) ---
             const Maths::Vector2f diff = objPtr->GetPosition() - myPos;
             const float distSq = diff.x * diff.x + diff.y * diff.y;
 
@@ -55,9 +52,9 @@ namespace TowerDefense2 {
                 m_timer = 0.0f;
                 std::cout << "[Turret] Tir sur ennemi type "
                     << static_cast<int>(enemy->GetType()) << std::endl;
-                return; // Une seule cible par cycle
+                return;
             }
         }
     }
 
-} // namespace TowerDefense2
+}

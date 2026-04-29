@@ -13,4 +13,4 @@ namespace TowerDefense2 {
         TurretType m_selectedType = TurretType::BASIC;
     };
 
-} // namespace TowerDefense2
+}
