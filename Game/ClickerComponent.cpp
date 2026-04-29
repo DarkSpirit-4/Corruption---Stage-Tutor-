@@ -1,35 +1,68 @@
 #include "ClickerComponent.h"
 #include "Core/GameObject.h"
-#include "ARenderedComponent.h" // Pour récupérer la taille de l'objet
+#include "InputModule.h"
+#include <cmath>
 
-//void ClickerComponent::Update(float dt)
-//{
-//    // On récupère la position de la souris (à adapter selon ton InputManager si tu en as un)
-//    sf::Vector2i mousePos = sf::Mouse::getPosition();
-//    // Note : Idéalement, utilise window.mapPixelToCoords pour la précision
-//
-//    bool isInside = false;
-//
-//    // Récupération du rendu pour connaître la zone cliquable
-//    auto* renderer = owner->GetComponent<ARenderedComponent>();
-//    if (renderer)
-//    {
-//        sf::FloatRect bounds(owner->transform.position.x, owner->transform.position.y,
-//            renderer->GetSize().x, renderer->GetSize().y);
-//
-//        if (bounds.contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)))
-//        {
-//            isInside = true;
-//        }
-//    }
-//
-//    // Détection du clic (uniquement à l'appui pour éviter le spam par maintien)
-//    bool isButtonPressed = sf::Mouse::isButtonPressed(sf::Mouse::Left);
-//
-//    if (isInside && isButtonPressed && !wasMouseButtonPressed)
-//    {
-//        score += pointsPerClick;
-//    }
-//
-//    wasMouseButtonPressed = isButtonPressed;
-//}
+namespace Clicker {
+
+    void ClickerComponent::AddScore(long long amount)
+    {
+        score += amount;
+    }
+
+    void ClickerComponent::Update(float dt)
+    {
+        // Pulse animation
+        if (pulseTimer > 0.f)
+        {
+            pulseTimer -= dt * 4.f;
+            pulseScale = 1.f + 0.12f * std::max(0.f, pulseTimer);
+        }
+        else pulseScale = 1.f;
+
+        // Détection du clic sur le cercle
+        Maths::Vector2i mouse = InputModule::GetMousePosition();
+        Maths::Vector2f pos = GetOwner()->GetPosition();
+        float dx = mouse.x - pos.x;
+        float dy = mouse.y - pos.y;
+        bool inCircle = std::sqrt(dx * dx + dy * dy) <= radius;
+        bool pressed = InputModule::GetMouseButtonDown(sf::Mouse::Button::Left);
+
+        if (pressed && inCircle && !wasPressed)
+        {
+            AddScore(pointsPerClick);
+            pulseTimer = 1.f;
+        }
+        wasPressed = InputModule::GetMouseButton(sf::Mouse::Button::Left);
+    }
+
+    void ClickerComponent::Render(sf::RenderWindow* window)
+    {
+        Maths::Vector2f pos = GetOwner()->GetPosition();
+        float r = radius * pulseScale;
+
+        // Halo extérieur
+        sf::CircleShape halo(r + 15.f);
+        halo.setOrigin({ r + 15.f, r + 15.f });
+        halo.setPosition({ pos.x, pos.y });
+        halo.setFillColor(sf::Color(255, 180, 0, 60));
+        window->draw(halo);
+
+        // Corps principal
+        sf::CircleShape body(r);
+        body.setOrigin({ r, r });
+        body.setPosition({ pos.x, pos.y });
+        body.setFillColor(sf::Color(220, 140, 20));
+        body.setOutlineColor(sf::Color(255, 220, 80));
+        body.setOutlineThickness(4.f);
+        window->draw(body);
+
+        // Reflet
+        sf::CircleShape shine(r * 0.3f);
+        shine.setOrigin({ r * 0.3f, r * 0.3f });
+        shine.setPosition({ pos.x - r * 0.25f, pos.y - r * 0.25f });
+        shine.setFillColor(sf::Color(255, 255, 255, 80));
+        window->draw(shine);
+    }
+
+} // namespace Clicker

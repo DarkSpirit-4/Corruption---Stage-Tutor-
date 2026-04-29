@@ -13,6 +13,7 @@
 #include "Match3Scene.h"
 #include "BulletHell2Scene.h"
 #include "Clicker2Scene.h"
+#include "ClickerScene.h"
 
 void ButtonComponent::Update(const float _delta_time)
 {
@@ -72,6 +73,16 @@ void ButtonComponent::OnClick()
             sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 700.f, 700.f })));
         }
         sceneModule->SetScene<Clicker2::Clicker2Scene>();
+    }
+
+    else if (target == ButtonTarget::Clicker)
+    {
+        windowModule->SetSize(Maths::Vector2u(1000, 700));
+        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
+        {
+            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 700.f })));
+        }
+        sceneModule->SetScene<Clicker::ClickerScene>();
     }
 
     else

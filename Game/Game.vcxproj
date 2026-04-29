@@ -95,6 +95,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AutoClickerComponent.cpp" />
     <ClCompile Include="BaseT.cpp" />
     <ClCompile Include="BaseTowerComponent.cpp" />
     <ClCompile Include="BH2_Asteroid.cpp" />
@@ -116,6 +117,8 @@
     <ClCompile Include="CellType.cpp" />
     <ClCompile Include="Clicker2Scene.cpp" />
     <ClCompile Include="ClickerComponent.cpp" />
+    <ClCompile Include="ClickerHUD.cpp" />
+    <ClCompile Include="ClickerScene.cpp" />
     <ClCompile Include="Cliquer2Logic.cpp" />
     <ClCompile Include="EnemyComponent.cpp" />
     <ClCompile Include="EnemyS.cpp" />
@@ -147,6 +150,7 @@
     <ClCompile Include="WaveManager.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AutoClickerComponent.h" />
     <ClInclude Include="BaseT.h" />
     <ClInclude Include="BaseTowerComponent.h" />
     <ClInclude Include="BH2_Asteroid.h" />
@@ -171,6 +175,8 @@
     <ClInclude Include="Clicker2Logic.h" />
     <ClInclude Include="Clicker2Scene.h" />
     <ClInclude Include="ClickerComponent.h" />
+    <ClInclude Include="ClickerHUD.h" />
+    <ClInclude Include="ClickerScene.h" />
     <ClInclude Include="EnemyComponent.h" />
     <ClInclude Include="EnemyS.h" />
     <ClInclude Include="EnemySpawnerT.h" />

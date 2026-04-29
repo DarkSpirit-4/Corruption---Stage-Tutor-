@@ -65,11 +65,15 @@ namespace Match3 {
         GameObject* gem = self->CreateGameObject("Gem_" + std::to_string(x) + "_" + std::to_string(y));
         gem->SetPosition(Maths::Vector2f(worldX, worldY));
         gem->SetScale(Maths::Vector2f(m_cellSize, m_cellSize));
+
         auto* gc = gem->CreateComponent<GemComponent>();
-        gc->gridX = x;  gc->gridY = y;  gc->type = type;
+        gc->gridX = x;
+        gc->gridY = y;
+        gc->type = type;
         gc->targetPos = Maths::Vector2f(worldX, worldY);
         gc->isMoving = false;
         gc->texture = m_textures[type];
+        gc->StartSpawnAnimation();
         return gem;
     }
 
@@ -116,6 +120,11 @@ namespace Match3 {
                         go->SetPosition(currentPos + diff * (comp->speed * _delta_time));
                     else { go->SetPosition(comp->targetPos); comp->isMoving = false; }
                 }
+
+
+                if (comp) comp->Update(_delta_time);
+
+
             }
 
         if (!aGemIsMoving && InputModule::GetMouseButtonDown(sf::Mouse::Button::Left))
@@ -154,9 +163,10 @@ namespace Match3 {
                         return;
                     }
                 }
-            // Clic hors grille ? déselectionner
+            // Clic hors grille = déselectionner
             if (m_firstSelected)
             {
+
                 auto* gc = m_firstSelected->GetComponent<GemComponent>();
                 if (gc) gc->isSelected = false;
                 m_firstSelected->SetScale(Maths::Vector2f(m_cellSize, m_cellSize));
@@ -241,6 +251,8 @@ namespace Match3 {
                 gc->isMoving = true;
                 gc->speed = 12.f;
                 gc->type = type;
+                gc->StartSpawnAnimation();
+                gc->spawnDuration = 0.25f;
 
                 gc->texture = m_textures[type];
 
@@ -281,7 +293,18 @@ namespace Match3 {
                 GameObject* go = m_grid[pos.second][pos.first].go;
                 if (go)
                 {
-                    go->MarkForDeletion();
+                    auto* gc = go->GetComponent<GemComponent>();
+                    if (gc)
+                    {
+                        gc->StartDestroyAnimation();
+                    }
+                    else
+                    {
+                        go->MarkForDeletion();
+                    }
+
+                    m_grid[pos.second][pos.first].go = nullptr;
+                    m_grid[pos.second][pos.first].type = -1;
                     m_grid[pos.second][pos.first].go = nullptr;
                     m_grid[pos.second][pos.first].type = -1;
                     destroyed++;

@@ -10,6 +10,8 @@ MenuScene::MenuScene() : Scene("MenuScene")
     CreateButton("Play Bullet Hell 2", Maths::Vector2f(600, 100), ButtonTarget::BulletHell2);
     CreateButton("Play TD 2", Maths::Vector2f(600, 200), ButtonTarget::TowerDefense2);
     CreateButton("Play Clicker 2", Maths::Vector2f(600, 300), ButtonTarget::Clicker2);
+    CreateButton("Play Clicker", Maths::Vector2f(200, 300), ButtonTarget::Clicker);
+
 }
 
 void MenuScene::CreateButton(const std::string& name,
@@ -33,6 +35,8 @@ void MenuScene::CreateButton(const std::string& name,
         rect->SetColor(sf::Color(0, 100, 200));
     else if (target == ButtonTarget::Clicker2)
         rect->SetColor(sf::Color(200, 200, 0));
+    else if (target == ButtonTarget::Clicker)
+        rect->SetColor(sf::Color(100, 200, 200));
 
     auto* btn = button->CreateComponent<ButtonComponent>();
     btn->target = target;

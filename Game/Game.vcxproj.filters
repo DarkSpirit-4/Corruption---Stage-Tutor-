@@ -186,6 +186,15 @@
     <ClCompile Include="Match3HUDComponent.cpp">
       <Filter>Match3</Filter>
     </ClCompile>
+    <ClCompile Include="ClickerScene.cpp">
+      <Filter>Clicker</Filter>
+    </ClCompile>
+    <ClCompile Include="AutoClickerComponent.cpp">
+      <Filter>Clicker</Filter>
+    </ClCompile>
+    <ClCompile Include="ClickerHUD.cpp">
+      <Filter>Clicker</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Demo\Player.h">
@@ -346,6 +355,15 @@
     </ClInclude>
     <ClInclude Include="Match3HUDComponent.h">
       <Filter>Match3</Filter>
+    </ClInclude>
+    <ClInclude Include="ClickerScene.h">
+      <Filter>Clicker</Filter>
+    </ClInclude>
+    <ClInclude Include="AutoClickerComponent.h">
+      <Filter>Clicker</Filter>
+    </ClInclude>
+    <ClInclude Include="ClickerHUD.h">
+      <Filter>Clicker</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
