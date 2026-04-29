@@ -1,6 +1,8 @@
 #pragma once
 #include "Core/Component.h"
 #include "Maths/Vector2.h"
+#include <SFML/Graphics.hpp>
+#include "Assets/Texture.h"
 
 namespace Match3
 {
@@ -11,9 +13,12 @@ namespace Match3
         int gridY = 0;
         int type = 0;
 
-        // --- NOUVEAU : Pour l'animation ---
         Maths::Vector2f targetPos;
-        bool isMoving = false;
-        float speed = 5.0f; // Vitesse de l'animation
+        bool  isMoving = false;
+        float speed = 5.0f;
+        bool  isSelected = false;
+        Texture* texture = nullptr;
+
+        void Render(sf::RenderWindow* window) override;
     };
 }

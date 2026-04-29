@@ -31,6 +31,9 @@
     <Filter Include="Clicker2">
       <UniqueIdentifier>{36218aff-5ef2-4c9d-af54-65139ec78043}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Match3">
+      <UniqueIdentifier>{9d27f007-98e8-4fad-836c-0b639ef19ac2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -114,12 +117,6 @@
     <ClCompile Include="BHHUD.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Match3Scene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GemComponent.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="BH2_Asteroid.cpp">
       <Filter>BulletHell2</Filter>
     </ClCompile>
@@ -176,6 +173,18 @@
     </ClCompile>
     <ClCompile Include="Cliquer2Logic.cpp">
       <Filter>Clicker2</Filter>
+    </ClCompile>
+    <ClCompile Include="GemComponent.cpp">
+      <Filter>Match3</Filter>
+    </ClCompile>
+    <ClCompile Include="Match3Scene.cpp">
+      <Filter>Match3</Filter>
+    </ClCompile>
+    <ClCompile Include="Match3GameState.cpp">
+      <Filter>Match3</Filter>
+    </ClCompile>
+    <ClCompile Include="Match3HUDComponent.cpp">
+      <Filter>Match3</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -260,12 +269,6 @@
     <ClInclude Include="BHHUD.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Match3Scene.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GemComponent.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="BH2_Asteroid.h">
       <Filter>BulletHell2</Filter>
     </ClInclude>
@@ -331,6 +334,18 @@
     </ClInclude>
     <ClInclude Include="Clicker2Logic.h">
       <Filter>Clicker2</Filter>
+    </ClInclude>
+    <ClInclude Include="GemComponent.h">
+      <Filter>Match3</Filter>
+    </ClInclude>
+    <ClInclude Include="Match3Scene.h">
+      <Filter>Match3</Filter>
+    </ClInclude>
+    <ClInclude Include="Match3GameState.h">
+      <Filter>Match3</Filter>
+    </ClInclude>
+    <ClInclude Include="Match3HUDComponent.h">
+      <Filter>Match3</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,11 +1,16 @@
 #pragma once
 #include "Core/Scene.h"
 #include "Maths/Vector2.h"
+#include "Match3GameState.h"
+#include "Match3HUDComponent.h"
+#include "Assets/Texture.h"
+#include <array>
 #include <vector>
 
-namespace Match3
-{
+namespace Match3 {
+
     struct GemData {
+
         class GameObject* go = nullptr;
         int type = -1;
     };
@@ -26,6 +31,9 @@ namespace Match3
 
         void ApplyGravity() const;
 
+        GameObject* SpawnGem(int x, int y, int type, float worldX, float worldY) const;
+        bool WouldCreateMatch(int x, int y, int type) const;
+
         // Paramètres de la grille
         int m_gridWidth = 8;
         int m_gridHeight = 8;
@@ -37,7 +45,8 @@ namespace Match3
         mutable std::vector<std::vector<GemData>> m_grid;
         mutable class GameObject* m_firstSelected = nullptr;
         mutable int m_selX = -1, m_selY = -1;
+
+        mutable Match3HUDComponent* m_hud = nullptr;
+        std::array<Texture*, 5> m_textures{};
     };
 }
-
-//Test
