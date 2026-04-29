@@ -171,6 +171,12 @@
     <ClCompile Include="PlacementComponent.cpp">
       <Filter>TowerDefense2</Filter>
     </ClCompile>
+    <ClCompile Include="Clicker2Scene.cpp">
+      <Filter>Clicker2</Filter>
+    </ClCompile>
+    <ClCompile Include="Cliquer2Logic.cpp">
+      <Filter>Clicker2</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Demo\Player.h">
@@ -319,6 +325,12 @@
     </ClInclude>
     <ClInclude Include="PlacementComponent.h">
       <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="Clicker2Scene.h">
+      <Filter>Clicker2</Filter>
+    </ClInclude>
+    <ClInclude Include="Clicker2Logic.h">
+      <Filter>Clicker2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
