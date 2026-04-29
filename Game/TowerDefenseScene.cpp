@@ -6,6 +6,12 @@
 
 namespace TowerDefence {
 
+   /* static const char* s_texNames[5] = {
+    "panda.png", "parrot.png",  "penguin.png",
+    "pig.png",   "snake.png"
+    };*/
+
+
     TowerDefenseScene::TowerDefenseScene()
         : Scene("TowerDefenseScene")
     {
