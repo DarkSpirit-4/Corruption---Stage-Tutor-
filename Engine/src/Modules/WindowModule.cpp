@@ -42,6 +42,11 @@ Maths::Vector2u WindowModule::GetSize() const
 void WindowModule::SetSize(const Maths::Vector2u _size) const
 {
     window->setSize(sf::Vector2u(_size.x, _size.y));
+    // ? On synchronise la vue avec la nouvelle taille
+    window->setView(sf::View(sf::FloatRect(
+        { 0.f, 0.f },
+        { static_cast<float>(_size.x), static_cast<float>(_size.y) }
+    )));
 }
 
 void WindowModule::SetTitle(const std::string& _title) const

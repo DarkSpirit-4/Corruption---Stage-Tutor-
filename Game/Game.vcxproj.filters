@@ -25,6 +25,9 @@
     <Filter Include="BulletHell2">
       <UniqueIdentifier>{8d0e7ef1-251a-4b0d-8dec-b34a4907ffb4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="TowerDefense2">
+      <UniqueIdentifier>{e9a4324c-9616-4527-8ea9-26db8e7b4c6c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -143,6 +146,27 @@
     </ClCompile>
     <ClCompile Include="BH2_Shooter.cpp">
       <Filter>BulletHell2</Filter>
+    </ClCompile>
+    <ClCompile Include="TowerDefense2Scene.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="MapRenderer.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyT.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="TurretT.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemySpawnerT.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseT.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="PlacementComponent.cpp">
+      <Filter>TowerDefense2</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -268,6 +292,30 @@
     </ClInclude>
     <ClInclude Include="BulletHell2Scene.h">
       <Filter>BulletHell2</Filter>
+    </ClInclude>
+    <ClInclude Include="TowerDefense2Scene.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="MapRenderer.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyT.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="TurretT.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemySpawnerT.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseT.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="MapData.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="PlacementComponent.h">
+      <Filter>TowerDefense2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

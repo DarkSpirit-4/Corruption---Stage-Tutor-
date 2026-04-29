@@ -20,11 +20,11 @@ namespace BulletHell2 {
     public:
         BulletHell2Scene() : Scene("BulletHell2")
         {
-            // GameManager (gestion des phases)
+            // GameManager
             GameObject* manager = CreateGameObject("GameManager");
             manager->CreateComponent<BH2_GameManager>();
 
-            // Spawner initial : astéroïdes phase 1
+            // Spawner initial
             GameObject* spawner = CreateGameObject("Spawner");
             spawner->CreateComponent<BH2_AsteroidSpawner>();
 
