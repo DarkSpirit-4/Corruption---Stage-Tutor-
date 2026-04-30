@@ -11,7 +11,7 @@ namespace TowerDefense2 {
 
         m_grassTex = assets->LoadAsset<Texture>("towerDefense_tile222.png");
         m_pathTex = assets->LoadAsset<Texture>("towerDefense_tile241.png");
-        m_baseTex = assets->LoadAsset<Texture>("spaceShips_001.png");
+        m_baseTex = assets->LoadAsset<Texture>("scifiStructure_04.png");
     }
 
     void MapRenderer::Render(sf::RenderWindow* _window) {

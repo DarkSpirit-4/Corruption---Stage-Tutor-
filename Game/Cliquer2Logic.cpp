@@ -48,7 +48,7 @@ namespace Clicker2 {
         if (m_autoCoinCount > 0) {
             m_autoCoinTimer += _dt;
             if (m_autoCoinTimer >= m_autoCoinDelay) {
-                m_money += m_autoCoinCount;
+                m_money += 1;
                 m_autoCoinTimer = 0.0f;
 
                 m_iconDisplayTimer = 0.6f;

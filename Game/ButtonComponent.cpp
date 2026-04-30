@@ -86,9 +86,15 @@ void ButtonComponent::OnClick()
         sceneModule->SetScene<Clicker::ClickerScene>();
     }
 
-
     else if (target == ButtonTarget::TopDown)
+    {
+        windowModule->SetSize(Maths::Vector2u(1000, 700));
+        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
+        {
+            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 700.f })));
+        }
         sceneModule->SetScene<TopDown::TopDownScene>();
+    }
 
 
     else
