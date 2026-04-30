@@ -14,6 +14,7 @@
 #include "BulletHell2Scene.h"
 #include "Clicker2Scene.h"
 #include "ClickerScene.h"
+#include "TopDownScene.h"
 
 void ButtonComponent::Update(const float _delta_time)
 {
@@ -84,6 +85,11 @@ void ButtonComponent::OnClick()
         }
         sceneModule->SetScene<Clicker::ClickerScene>();
     }
+
+
+    else if (target == ButtonTarget::TopDown)
+        sceneModule->SetScene<TopDown::TopDownScene>();
+
 
     else
     {
