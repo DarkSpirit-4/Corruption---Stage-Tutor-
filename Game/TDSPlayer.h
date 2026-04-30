@@ -1,0 +1,38 @@
+#pragma once
+#include "Core/Component.h"
+#include "Maths/Vector2.h"
+#include "Assets/Texture.h"
+#include <SFML/Graphics.hpp>
+
+namespace TopDown {
+
+    class TDSPlayer : public Component
+    {
+    public:
+        float speed = 250.f;
+        float fireRate = 0.15f;
+        float hp = 5.f;
+        float maxHp = 5.f;
+        float radius = 20.f;
+
+        Texture* texture = nullptr;
+
+        void TakeHit(float dmg);
+        bool IsDead() const { return hp <= 0.f; }
+
+        void Start()  override;
+        void Update(float dt) override;
+        void Render(sf::RenderWindow* window) override;
+
+    private:
+        float fireTimer = 0.f;
+        float hitCooldown = 0.f;
+        float angle = 0.f;  // rotation vers la souris
+
+        void HandleMovement(float dt);
+        void HandleAiming();
+        void HandleShooting(float dt);
+        void Shoot();
+    };
+
+}
