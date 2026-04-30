@@ -7,6 +7,9 @@ namespace TopDown {
     {
     public:
         TopDownScene();
+        virtual ~TopDownScene() override = default;
+
+        void Update(const float _delta_time);
     };
 
 }

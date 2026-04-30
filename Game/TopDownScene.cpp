@@ -9,67 +9,53 @@
 #include "ModuleManager.h"
 #include "Modules/AssetsModule.h"
 #include "Modules/SceneModule.h"
+#include "Modules/WindowModule.h"
 #include "Assets/Texture.h"
 #include "Components/RectangleShapeRenderer.h"
+#include <iostream>
 
 namespace TopDown {
 
-    TopDownScene::TopDownScene() : Scene("TopDownScene")
-    {
+    TopDownScene::TopDownScene() : Scene("TopDownScene") {
+        auto* mm = Engine::GetInstance()->GetModuleManager();
+        auto* assets = mm->GetModule<AssetsModule>();
+        auto* win = mm->GetModule<WindowModule>();
+
+        if (win) {
+            win->SetSize(Maths::Vector2u(1000, 600));
+            if (sf::RenderWindow* sfWin = win->GetWindow()) {
+                sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 600.f })));
+            }
+        }
+
         TDSGameState::Get().Reset();
 
-        // Fond
+        // Décoration
         GameObject* bg = CreateGameObject("Background");
-        bg->SetPosition({ 0.f, 0.f });
         bg->SetScale({ 1000.f, 600.f });
-        auto* bgRect = bg->CreateComponent<RectangleShapeRenderer>();
-        bgRect->SetColor(sf::Color(20, 28, 20));
-
-        // Grille décorative (lignes de sol)
-        for (int i = 0; i < 10; i++)
-        {
-            GameObject* line = CreateGameObject("GridH_" + std::to_string(i));
-            line->SetPosition({ 0.f, i * 60.f + 40.f });
-            line->SetScale({ 1000.f, 1.f });
-            auto* r = line->CreateComponent<RectangleShapeRenderer>();
-            r->SetColor(sf::Color(40, 55, 40, 80));
-        }
-        for (int i = 0; i < 17; i++)
-        {
-            GameObject* line = CreateGameObject("GridV_" + std::to_string(i));
-            line->SetPosition({ i * 60.f, 40.f });
-            line->SetScale({ 1.f, 560.f });
-            auto* r = line->CreateComponent<RectangleShapeRenderer>();
-            r->SetColor(sf::Color(40, 55, 40, 80));
-        }
-
-        // Chargement texture joueur
-        auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
-        Texture* pTex = assets->LoadAsset<Texture>("player.png");
+        bg->CreateComponent<RectangleShapeRenderer>()->SetColor(sf::Color(20, 28, 20));
 
         // Joueur
+        Texture* pTex = (assets) ? assets->LoadAsset<Texture>("player.png") : nullptr;
         GameObject* playerObj = CreateGameObject("Player");
-        playerObj->SetPosition({ 500.f, 450.f });
+        playerObj->SetPosition({ 500.f, 300.f });
         auto* player = playerObj->CreateComponent<TDSPlayer>();
-        player->texture = pTex;
+        if (pTex) player->texture = pTex;
 
-        // WaveManager
-        GameObject* waveObj = CreateGameObject("WaveManager");
-        waveObj->CreateComponent<TDSWaveManager>();
+        CreateGameObject("WaveManager")->CreateComponent<TDSWaveManager>();
+        CreateGameObject("Collision")->CreateComponent<TDSCollision>();
+        //CreateGameObject("HUD")->CreateComponent<TDSHUD>();
 
-        // Collision
-        GameObject* collObj = CreateGameObject("Collision");
-        collObj->CreateComponent<TDSCollision>();
-
-        // HUD
-        GameObject* hudObj = CreateGameObject("HUD");
-        hudObj->CreateComponent<TDSHUD>();
-
-        // Flush SpawnQueue
-        Engine::GetInstance()
-            ->GetModuleManager()
-            ->GetModule<SceneModule>()
-            ->onPresent = []() { TowerDefence::SpawnQueue::Get().Flush(); };
     }
 
+    void TopDownScene::Update(const float _delta_time) {
+        TowerDefence::SpawnQueue::Get().Flush();
+
+        Scene::Update(_delta_time);
+
+        auto* winMod = Engine::GetInstance()->GetModuleManager()->GetModule<WindowModule>();
+        if (winMod && winMod->GetWindow()) {
+            winMod->GetWindow()->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 600.f })));
+        }
+    }
 }

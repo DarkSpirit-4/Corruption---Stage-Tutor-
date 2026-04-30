@@ -34,6 +34,9 @@
     <Filter Include="Match3">
       <UniqueIdentifier>{9d27f007-98e8-4fad-836c-0b639ef19ac2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="TopDownShooter">
+      <UniqueIdentifier>{f4c24e90-0891-4178-9c98-614a5e195c87}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -195,29 +198,29 @@
     <ClCompile Include="ClickerHUD.cpp">
       <Filter>Clicker</Filter>
     </ClCompile>
-    <ClCompile Include="TDSGameState.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSBullet.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="TDSWaveManager.cpp">
+      <Filter>TopDownShooter</Filter>
     </ClCompile>
     <ClCompile Include="TDSPlayer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSEnemy.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSWaveManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSCollision.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>TopDownShooter</Filter>
     </ClCompile>
     <ClCompile Include="TDSHUD.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>TopDownShooter</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSGameState.cpp">
+      <Filter>TopDownShooter</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSEnemy.cpp">
+      <Filter>TopDownShooter</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSCollision.cpp">
+      <Filter>TopDownShooter</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSBullet.cpp">
+      <Filter>TopDownShooter</Filter>
     </ClCompile>
     <ClCompile Include="TopDownScene.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>TopDownShooter</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -389,29 +392,29 @@
     <ClInclude Include="ClickerHUD.h">
       <Filter>Clicker</Filter>
     </ClInclude>
-    <ClInclude Include="TDSGameState.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="TDSBullet.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSPlayer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSEnemy.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSWaveManager.h">
-      <Filter>Header Files</Filter>
+      <Filter>TopDownShooter</Filter>
     </ClInclude>
     <ClInclude Include="TDSCollision.h">
-      <Filter>Header Files</Filter>
+      <Filter>TopDownShooter</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSEnemy.h">
+      <Filter>TopDownShooter</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSGameState.h">
+      <Filter>TopDownShooter</Filter>
     </ClInclude>
     <ClInclude Include="TDSHUD.h">
-      <Filter>Header Files</Filter>
+      <Filter>TopDownShooter</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSPlayer.h">
+      <Filter>TopDownShooter</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSWaveManager.h">
+      <Filter>TopDownShooter</Filter>
     </ClInclude>
     <ClInclude Include="TopDownScene.h">
-      <Filter>Header Files</Filter>
+      <Filter>TopDownShooter</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

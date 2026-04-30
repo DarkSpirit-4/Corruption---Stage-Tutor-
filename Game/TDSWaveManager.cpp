@@ -43,7 +43,7 @@ namespace TopDown {
 
         auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
         enemyTex = assets->LoadAsset<Texture>("enemy.png");
-        tankTex = assets->LoadAsset<Texture>("enemy.png"); // même sprite, teinte différente
+        tankTex = assets->LoadAsset<Texture>("enemy.png");
     }
 
     bool TDSWaveManager::AllEnemiesDead() const
