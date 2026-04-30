@@ -11,7 +11,7 @@ MenuScene::MenuScene() : Scene("MenuScene")
     CreateButton("Play TD 2", Maths::Vector2f(600, 200), ButtonTarget::TowerDefense2);
     CreateButton("Play Clicker 2", Maths::Vector2f(600, 300), ButtonTarget::Clicker2);
     CreateButton("Play Clicker", Maths::Vector2f(200, 300), ButtonTarget::Clicker);
-    CreateButton("Top Down Shooter", { 200, 400 }, ButtonTarget::TopDown);
+    CreateButton("Top Down Shooter", { 400, 500 }, ButtonTarget::TopDown);
 
 }
 
