@@ -6,6 +6,8 @@
 
 namespace TopDown {
 
+    class TDSMap;
+
     class TDSPlayer : public Component
     {
     public:
@@ -16,6 +18,7 @@ namespace TopDown {
         float radius = 20.f;
 
         Texture* texture = nullptr;
+        TDSMap* mapRef = nullptr;
 
         void TakeHit(float dmg);
         bool IsDead() const { return hp <= 0.f; }
@@ -27,7 +30,7 @@ namespace TopDown {
     private:
         float fireTimer = 0.f;
         float hitCooldown = 0.f;
-        float angle = 0.f;  // rotation vers la souris
+        float angle = 0.f;
 
         void HandleMovement(float dt);
         void HandleAiming();

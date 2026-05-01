@@ -2,17 +2,14 @@
 #include "TDSPlayer.h"
 #include "TDSWaveManager.h"
 #include "TDSCollision.h"
-#include "TDSHUD.h"
 #include "TDSGameState.h"
 #include "SpawnQueue.h"
+#include "TDSMap.h"
 #include "Engine.h"
 #include "ModuleManager.h"
 #include "Modules/AssetsModule.h"
-#include "Modules/SceneModule.h"
 #include "Modules/WindowModule.h"
 #include "Assets/Texture.h"
-#include "Components/RectangleShapeRenderer.h"
-#include <iostream>
 
 namespace TopDown {
 
@@ -21,41 +18,51 @@ namespace TopDown {
         auto* assets = mm->GetModule<AssetsModule>();
         auto* win = mm->GetModule<WindowModule>();
 
+        m_camera.setSize({ 1000.f, 650.f });
+
         if (win) {
-            win->SetSize(Maths::Vector2u(1000, 600));
-            if (sf::RenderWindow* sfWin = win->GetWindow()) {
-                sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 600.f })));
-            }
+            win->SetTitle("Top Down Shooter - Camera Fixed");
         }
 
         TDSGameState::Get().Reset();
 
-        // Décoration
-        GameObject* bg = CreateGameObject("Background");
-        bg->SetScale({ 1000.f, 600.f });
-        bg->CreateComponent<RectangleShapeRenderer>()->SetColor(sf::Color(20, 28, 20));
+        // Création de la Map
+        GameObject* mapObj = CreateGameObject("Map");
+        auto* mapComp = mapObj->CreateComponent<TDSMap>();
 
-        // Joueur
+        // Création du Joueur
         Texture* pTex = (assets) ? assets->LoadAsset<Texture>("player.png") : nullptr;
         GameObject* playerObj = CreateGameObject("Player");
-        playerObj->SetPosition({ 500.f, 300.f });
-        auto* player = playerObj->CreateComponent<TDSPlayer>();
-        if (pTex) player->texture = pTex;
+        auto* playerComp = playerObj->CreateComponent<TDSPlayer>();
 
+        playerComp->mapRef = mapComp;
+        if (pTex) playerComp->texture = pTex;
+
+        playerObj->SetPosition({ 850.f, 1050.f });
+
+        // Systèmes de jeu
         CreateGameObject("WaveManager")->CreateComponent<TDSWaveManager>();
         CreateGameObject("Collision")->CreateComponent<TDSCollision>();
-        //CreateGameObject("HUD")->CreateComponent<TDSHUD>();
-
     }
 
-    void TopDownScene::Update(const float _delta_time) {
+    void TopDownScene::Update(const float _delta_time) const {
+
         TowerDefence::SpawnQueue::Get().Flush();
 
         Scene::Update(_delta_time);
 
-        auto* winMod = Engine::GetInstance()->GetModuleManager()->GetModule<WindowModule>();
-        if (winMod && winMod->GetWindow()) {
-            winMod->GetWindow()->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 600.f })));
+        GameObject* player = FindGameObject("Player");
+        if (player) {
+            m_camera.setCenter({ player->GetPosition().x, player->GetPosition().y });
         }
+    }
+
+    void TopDownScene::Render(sf::RenderWindow* _window) const {
+        if (!_window) return;
+
+        _window->setView(m_camera);
+
+        Scene::Render(_window);
+
     }
 }

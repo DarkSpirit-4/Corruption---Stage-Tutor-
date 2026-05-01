@@ -5,21 +5,28 @@
 
 namespace TopDown {
 
+    class TDSMap;
+
     class TDSBullet : public Component
     {
     public:
-        Maths::Vector2f direction = { 0.f, -1.f };
-        float           speed = 700.f;
-        bool            isEnemy = false;
-        float           damage = 1.f;
-        float           radius = 5.f;
+        using Component::Component;
+
+        Maths::Vector2f direction;
+        float speed = 500.f;
+        float radius = 5.f;
+        float damage = 1.f;
+        bool isEnemy = false;
+
+        TDSMap* mapRef = nullptr;
 
         void Update(float dt) override;
         void Render(sf::RenderWindow* window) override;
-        void Present()        override;
+        void Present() override;
 
     private:
         bool done = false;
+        static constexpr float MAP_LIMIT = 30.f * 64.f;
     };
 
 }

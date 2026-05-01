@@ -18,7 +18,7 @@ public:
     virtual void Update(float _delta_time) const;
 
     void PreRender() const;
-    void Render(sf::RenderWindow* _window) const;
+    virtual void Render(sf::RenderWindow* _window) const; //ajout du virtual
     void OnGUI() const;
     void OnDebug() const;
     void OnDebugSelected() const;

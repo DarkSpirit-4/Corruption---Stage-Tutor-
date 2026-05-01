@@ -147,6 +147,7 @@
     <ClCompile Include="TDSEnemy.cpp" />
     <ClCompile Include="TDSGameState.cpp" />
     <ClCompile Include="TDSHUD.cpp" />
+    <ClCompile Include="TDSMap.cpp" />
     <ClCompile Include="TDSPlayer.cpp" />
     <ClCompile Include="TDSWaveManager.cpp" />
     <ClCompile Include="TopDownScene.cpp" />
@@ -213,6 +214,7 @@
     <ClInclude Include="TDSEnemy.h" />
     <ClInclude Include="TDSGameState.h" />
     <ClInclude Include="TDSHUD.h" />
+    <ClInclude Include="TDSMap.h" />
     <ClInclude Include="TDSPlayer.h" />
     <ClInclude Include="TDSWaveManager.h" />
     <ClInclude Include="TopDownScene.h" />
