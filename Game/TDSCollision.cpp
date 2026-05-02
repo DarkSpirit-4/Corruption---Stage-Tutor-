@@ -19,7 +19,7 @@ namespace TopDown {
         Scene* scene = GetOwner()->GetScene();
         const auto& gos = scene->GetGameObjects();
 
-        // Trouve le joueur
+        // --- Trouve le joueur ---
         TDSPlayer* player = nullptr;
         Maths::Vector2f playerPos = {};
         float           playerRad = 18.f;
@@ -31,6 +31,7 @@ namespace TopDown {
             if (player) { playerPos = go->GetPosition(); playerRad = player->radius; break; }
         }
 
+        // --- Balles vs ennemis / joueur ---
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
@@ -41,7 +42,7 @@ namespace TopDown {
 
             if (!bullet->isEnemy)
             {
-                // Balles joueur vs ennemis
+                // Balles du joueur -> ennemis
                 for (const auto& go2 : gos)
                 {
                     if (go2->IsMarkedForDeletion()) continue;
@@ -58,7 +59,7 @@ namespace TopDown {
             }
             else
             {
-                // Balles ennemies vs joueur
+                // Balles ennemies -> joueur
                 if (player && !player->IsDead())
                 {
                     if (Dist(bPos, playerPos) < bullet->radius + playerRad)
@@ -70,19 +71,23 @@ namespace TopDown {
             }
         }
 
-        // Chaser vs joueur (contact direct)
+        // --- Contact direct : Melee en etat Attack vs joueur ---
+        // (le Ranged ne fait de degats qu'avec ses balles)
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
             auto* enemy = go->GetComponent<TDSEnemy>();
-            if (!enemy || enemy->IsDead() || enemy->type != TDSEnemyType::Chaser) continue;
+            if (!enemy || enemy->IsDead()) continue;
+            if (enemy->type != TDSEnemyType::Melee) continue;
+            if (enemy->GetState() != EnemyState::Attack) continue;
 
             if (player && !player->IsDead())
             {
                 if (Dist(go->GetPosition(), playerPos) < enemy->radius + playerRad)
                 {
                     player->TakeHit(1.f);
-                    enemy->TakeDamage(999.f);  // le chaser meurt aussi
+                    // Le Melee ne se suicide plus : il recule un peu
+                    // (la logique de recul peut etre ajoutee ici si besoin)
                 }
             }
         }
