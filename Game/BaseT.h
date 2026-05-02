@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/Component.h"
+#include "TD2GameState.h"
 
 namespace TowerDefense2 {
     class BaseT : public Component {
@@ -11,9 +12,6 @@ namespace TowerDefense2 {
 
         void TakeDamage(int _amount);
 
-        int GetHP() const { return m_hp; }
-
-    private:
-        int m_hp = 10;
+        int GetHP() const { return TD2GameState::Get().baseHP; }
     };
 }

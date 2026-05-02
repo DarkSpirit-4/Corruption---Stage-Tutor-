@@ -113,6 +113,7 @@
     <ClCompile Include="BHHUD.cpp" />
     <ClCompile Include="BHWaveManager.cpp" />
     <ClCompile Include="BulletS.cpp" />
+    <ClCompile Include="BulletT.cpp" />
     <ClCompile Include="ButtonComponent.cpp" />
     <ClCompile Include="CellType.cpp" />
     <ClCompile Include="Clicker2HUD.cpp" />
@@ -143,6 +144,8 @@
     <ClCompile Include="PlayerS.cpp" />
     <ClCompile Include="SpawnFlusher.cpp" />
     <ClCompile Include="SpawnQueue.cpp" />
+    <ClCompile Include="TD2GameState.cpp" />
+    <ClCompile Include="TD2HUD.cpp" />
     <ClCompile Include="TDSBullet.cpp" />
     <ClCompile Include="TDSCollision.cpp" />
     <ClCompile Include="TDSEnemy.cpp" />
@@ -180,6 +183,7 @@
     <ClInclude Include="BHWaveManager.h" />
     <ClInclude Include="BulletHell2Scene.h" />
     <ClInclude Include="BulletS.h" />
+    <ClInclude Include="BulletT.h" />
     <ClInclude Include="ButtonComponent.h" />
     <ClInclude Include="CellType.h" />
     <ClInclude Include="Clicker2HUD.h" />
@@ -211,6 +215,9 @@
     <ClInclude Include="PlayerS.h" />
     <ClInclude Include="SpawnFlusher.h" />
     <ClInclude Include="SpawnQueue.h" />
+    <ClInclude Include="TD2GameState.h" />
+    <ClInclude Include="TD2HUD.h" />
+    <ClInclude Include="TD2WaveData.h" />
     <ClInclude Include="TDSBullet.h" />
     <ClInclude Include="TDSCollision.h" />
     <ClInclude Include="TDSEnemy.h" />

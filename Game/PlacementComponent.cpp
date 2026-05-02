@@ -1,4 +1,6 @@
 #include "PlacementComponent.h"
+#include "TD2GameState.h"
+#include "TD2HUD.h"
 #include "Engine.h"
 #include "Modules/WindowModule.h"
 #include "Modules/InputModule.h"
@@ -7,10 +9,25 @@
 #include "MapData.h"
 #include "Core/GameObject.h"
 #include "Core/Scene.h"
+#include "TurretT.h"
 #include <iostream>
 #include <cmath>
 
 namespace TowerDefense2 {
+
+    static int GetCurrentCost(TurretType type) {
+        auto& gs = TD2GameState::Get();
+        if (type == TurretType::ANTI_AIR) return 200;
+        return gs.GetBasicTurretCost();
+    }
+
+    static TD2HUD* FindHUD(Scene* scene) {
+        if (!scene) return nullptr;
+        for (const auto& go : scene->GetGameObjects()) {
+            if (TD2HUD* h = go->GetComponent<TD2HUD>()) return h;
+        }
+        return nullptr;
+    }
 
     void PlacementComponent::Update(float _dt) {
         auto* mm = Engine::GetInstance()->GetModuleManager();
@@ -23,81 +40,73 @@ namespace TowerDefense2 {
         sf::RenderWindow* window = windowMod->GetWindow();
         if (!window) return;
 
-        sf::Vector2i pixelPos = sf::Mouse::getPosition(*window);
-        sf::Vector2f worldPos = window->mapPixelToCoords(pixelPos);
+        sf::Vector2f worldPos = window->mapPixelToCoords(sf::Mouse::getPosition(*window));
+        auto& gs = TD2GameState::Get();
 
-        if (input->GetMouseButtonDown(sf::Mouse::Button::Left)) {
-            std::cout << "[DEBUG] Clic | world=("
-                << worldPos.x << "," << worldPos.y
-                << ") holding=" << m_isHoldingTurret << std::endl;
-        }
-
-        // ANNULATION
         if (m_isHoldingTurret && input->GetMouseButtonDown(sf::Mouse::Button::Right)) {
             m_isHoldingTurret = false;
-            std::cout << "[UI] Selection annulee." << std::endl;
+            if (TD2HUD* hud = FindHUD(GetOwner()->GetScene()))
+                hud->SetSelectedType(m_selectedType, false);
             return;
         }
 
         if (!input->GetMouseButtonDown(sf::Mouse::Button::Left)) return;
 
-        // SÉLECTION
         if (!m_isHoldingTurret) {
-            if (worldPos.y >= 660.0f && worldPos.y <= 740.0f) {
-                if (worldPos.x >= 60.0f && worldPos.x <= 140.0f) {
-                    m_selectedType = TurretType::BASIC;
-                    m_isHoldingTurret = true;
-                    std::cout << ">>> Tourelle BASIQUE selectionnee" << std::endl;
+            if (worldPos.y >= 650.f && worldPos.y <= 740.f) {
+                if (worldPos.x >= 60.f && worldPos.x <= 140.f) {
+                    if (gs.money >= gs.GetBasicTurretCost()) {
+                        m_selectedType = TurretType::BASIC;
+                        m_isHoldingTurret = true;
+                    }
                 }
-                else if (worldPos.x >= 160.0f && worldPos.x <= 240.0f) {
-                    m_selectedType = TurretType::ANTI_TANK;
-                    m_isHoldingTurret = true;
-                    std::cout << ">>> Tourelle ANTI-AIR selectionnee" << std::endl;
+                else if (worldPos.x >= 160.f && worldPos.x <= 240.f) {
+                    if (gs.money >= 200) {
+                        m_selectedType = TurretType::ANTI_AIR;
+                        m_isHoldingTurret = true;
+                    }
                 }
+                if (TD2HUD* hud = FindHUD(GetOwner()->GetScene()))
+                    hud->SetSelectedType(m_selectedType, m_isHoldingTurret);
             }
             return;
         }
 
-        // PLACEMENT
-        if (worldPos.y >= 650.0f) return;
+        if (worldPos.y >= 650.f) return;
 
-        int gx = static_cast<int>(std::floor(worldPos.x / 64.0f));
-        int gy = static_cast<int>(std::floor(worldPos.y / 64.0f));
+        int gx = static_cast<int>(std::floor(worldPos.x / 64.f));
+        int gy = static_cast<int>(std::floor(worldPos.y / 64.f));
 
         if (gx < 0 || gx >= MapData::WIDTH || gy < 0 || gy >= MapData::HEIGHT) return;
+        if (MapData::level1[gy][gx] != 0) return;
 
-        if (MapData::level1[gy][gx] != 0) {
-            std::cout << "[GAME] Case occupee." << std::endl;
-            return;
-        }
+        int cost = GetCurrentCost(m_selectedType);
+        if (gs.money < cost) return;
 
         Scene* scene = GetOwner()->GetScene();
-        if (!scene) return;
+        GameObject* turret = scene->CreateGameObject("Turret_" + std::to_string(gx) + "_" + std::to_string(gy));
+        turret->SetPosition(Maths::Vector2f(gx * 64.f + 32.f, gy * 64.f + 32.f));
 
-        GameObject* turret = scene->CreateGameObject(
-            "Turret_" + std::to_string(gx) + "_" + std::to_string(gy)
-        );
-        turret->SetPosition(Maths::Vector2f(gx * 64.0f + 32.0f, gy * 64.0f + 32.0f));
-
-        if (m_selectedType == TurretType::BASIC)
+        if (m_selectedType == TurretType::BASIC) {
             turret->SetScale(Maths::Vector2f(0.5f, 0.5f));
-        else
-            turret->SetScale(Maths::Vector2f(1.f, 1.f));
+        } else {
+            turret->SetScale(Maths::Vector2f(1.0f, 1.0f));
+        }
 
         TurretT* tComp = turret->CreateComponent<TurretT>();
         tComp->SetType(m_selectedType);
 
-        const std::string texName = (m_selectedType == TurretType::BASIC)
-            ? "towerDefense_tile250.png"
-            : "towerDefense_tile205.png";
-
-        Texture* tex = assets->GetAsset<Texture>(texName);
-        if (!tex) tex = assets->LoadAsset<Texture>(texName);
+        const std::string texName = (m_selectedType == TurretType::BASIC) ? "towerDefense_tile250.png" : "towerDefense_tile205.png";
+        Texture* tex = assets->LoadAsset<Texture>(texName);
         if (tex) turret->CreateComponent<SpriteRenderer>(tex);
+
+        gs.money -= cost;
+        if (m_selectedType == TurretType::BASIC) gs.basicTurretCount++;
 
         MapData::level1[gy][gx] = 9;
         m_isHoldingTurret = false;
-        std::cout << "[GAME] Tourelle posee en " << gx << ":" << gy << std::endl;
-    }
 
+        if (TD2HUD* hud = FindHUD(scene))
+            hud->SetSelectedType(m_selectedType, false);
+    }
 }

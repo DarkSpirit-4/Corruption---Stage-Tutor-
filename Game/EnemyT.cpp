@@ -1,33 +1,44 @@
 #include "EnemyT.h"
 #include "MapData.h"
 #include "BaseT.h"
+#include "TD2GameState.h"
 #include "Engine.h"
-#include "Modules/SceneModule.h"
 #include "Core/GameObject.h"
 #include "Core/Scene.h"
 #include <cmath>
+#include <iostream>
+#include <SFML/Graphics.hpp>
 
 namespace TowerDefense2 {
+
     void EnemyT::Awake() {
+
+        TD2GameState::Get().enemiesAlive++;
+
         m_targetPos = GetOwner()->GetPosition();
         m_lastGridPos = Maths::Vector2f(-1.f, -1.f);
         FindNextWaypoint();
     }
 
     void EnemyT::Update(const float _dt) {
+        if (GetOwner()->IsMarkedForDeletion()) return;
+
         if (m_targetPos.x == 0.f && m_targetPos.y == 0.f) {
             m_targetPos = GetOwner()->GetPosition();
             m_lastGridPos = Maths::Vector2f(-1.f, -1.f);
             FindNextWaypoint();
         }
 
-        Maths::Vector2f pos = GetOwner()->GetPosition();
-        Maths::Vector2f dir = m_targetPos - pos;
+        Maths::Vector2f currentPos = GetOwner()->GetPosition();
+        Maths::Vector2f direction = m_targetPos - currentPos;
+        float distance = std::sqrt((direction.x * direction.x) + (direction.y * direction.y));
 
-        float dist = std::sqrt(dir.x * dir.x + dir.y * dir.y);
+        if (distance > 2.0f) {
+            float angleDeg = std::atan2(direction.y, direction.x) * (180.0f / 3.14159265f);
+            GetOwner()->SetRotation(sf::degrees(angleDeg));
 
-        if (dist > 2.0f) {
-            GetOwner()->SetPosition(pos + (dir / dist) * m_speed * _dt);
+            Maths::Vector2f velocity = (direction / distance) * m_speed * _dt;
+            GetOwner()->SetPosition(currentPos + velocity);
         }
         else {
             FindNextWaypoint();
@@ -41,7 +52,6 @@ namespace TowerDefense2 {
 
         if (gx < 0 || gx >= MapData::WIDTH || gy < 0 || gy >= MapData::HEIGHT) return;
 
-        // ARRIVÉE À LA BASE
         if (MapData::level1[gy][gx] == 2) {
             Scene* currentScene = GetOwner()->GetScene();
             if (currentScene) {
@@ -51,36 +61,43 @@ namespace TowerDefense2 {
                         base->TakeDamage(1);
                     }
                 }
-                currentScene->DestroyGameObject(GetOwner());
             }
+
+            TD2GameState::Get().enemiesAlive--;
+            GetOwner()->MarkForDeletion();
             return;
         }
 
-        // NAVIGATION
         int dx[] = { 1, 0, 0, -1 };
         int dy[] = { 0, 1, -1, 0 };
-        float offset = MapData::TILE_SIZE * 0.5f;
+        float centerOffset = MapData::TILE_SIZE * 0.5f;
 
         for (int i = 0; i < 4; i++) {
-            int nx = gx + dx[i], ny = gy + dy[i];
-            if (nx >= 0 && nx < MapData::WIDTH && ny >= 0 && ny < MapData::HEIGHT) {
-                Maths::Vector2f neighborGrid(static_cast<float>(nx), static_cast<float>(ny));
+            int nx = gx + dx[i];
+            int ny = gy + dy[i];
 
-                if (MapData::level1[ny][nx] >= 1 && MapData::level1[ny][nx] < 9 && neighborGrid != m_lastGridPos) {
-                    m_targetPos = Maths::Vector2f(nx * MapData::TILE_SIZE + offset, ny * MapData::TILE_SIZE + offset);
-                    m_lastGridPos = Maths::Vector2f(static_cast<float>(gx), static_cast<float>(gy));
-                    return;
+            if (nx >= 0 && nx < MapData::WIDTH && ny >= 0 && ny < MapData::HEIGHT) {
+                if (MapData::level1[ny][nx] >= 1 && MapData::level1[ny][nx] < 9) {
+                    Maths::Vector2f neighbor(static_cast<float>(nx), static_cast<float>(ny));
+                    if (neighbor != m_lastGridPos) {
+                        m_targetPos.x = nx * MapData::TILE_SIZE + centerOffset;
+                        m_targetPos.y = ny * MapData::TILE_SIZE + centerOffset;
+                        m_lastGridPos = Maths::Vector2f(static_cast<float>(gx), static_cast<float>(gy));
+                        return;
+                    }
                 }
             }
         }
     }
 
     void EnemyT::TakeDamage(int _amount) {
+        if (GetOwner()->IsMarkedForDeletion()) return;
         m_hp -= _amount;
         if (m_hp <= 0) {
-            if (Scene* s = GetOwner()->GetScene()) {
-                s->DestroyGameObject(GetOwner());
-            }
+            TD2GameState::Get().money += 20;
+
+            TD2GameState::Get().enemiesAlive--;
+            GetOwner()->MarkForDeletion();
         }
     }
 
@@ -89,4 +106,5 @@ namespace TowerDefense2 {
         m_hp = _h;
         m_type = _t;
     }
+
 }

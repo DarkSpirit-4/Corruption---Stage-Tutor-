@@ -1,5 +1,6 @@
 #include "TowerDefense2Scene.h"
 #include "PlacementComponent.h"
+#include "TD2HUD.h"
 #include "Engine.h"
 #include "Modules/AssetsModule.h"
 #include "Components/SpriteRenderer.h"
@@ -16,17 +17,19 @@ namespace TowerDefense2 {
         CreateGameObject("Map")->CreateComponent<MapRenderer>();
         CreateGameObject("Spawner")->CreateComponent<EnemySpawnerT>();
         CreateGameObject("Base")->CreateComponent<BaseT>();
-
         CreateGameObject("PlacementManager")->CreateComponent<PlacementComponent>();
 
+        CreateGameObject("HUD")->CreateComponent<TD2HUD>();
+
         if (assets) {
-            auto createIcon = [&](const std::string& name, float x, const std::string& texPath, float scale = 1.0f) {
-                GameObject* icon = CreateGameObject(name);
-                icon->SetPosition(Maths::Vector2f(x, 700.f));
-                icon->SetScale(Maths::Vector2f(scale, scale));
-                Texture* tex = assets->GetAsset<Texture>(texPath);
-                if (!tex) tex = assets->LoadAsset<Texture>(texPath);
-                if (tex) icon->CreateComponent<SpriteRenderer>(tex);
+            auto createIcon = [&](const std::string& name, float x,
+                const std::string& texPath, float scale = 1.0f) {
+                    GameObject* icon = CreateGameObject(name);
+                    icon->SetPosition(Maths::Vector2f(x, 700.f));
+                    icon->SetScale(Maths::Vector2f(scale, scale));
+                    Texture* tex = assets->GetAsset<Texture>(texPath);
+                    if (!tex) tex = assets->LoadAsset<Texture>(texPath);
+                    if (tex) icon->CreateComponent<SpriteRenderer>(tex);
                 };
 
             createIcon("IconBasic", 100.f, "towerDefense_tile250.png", 0.5f);
@@ -35,4 +38,5 @@ namespace TowerDefense2 {
             std::cout << "[TD2] Scene initialisee." << std::endl;
         }
     }
+
 }

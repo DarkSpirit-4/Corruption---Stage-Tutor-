@@ -228,6 +228,15 @@
     <ClCompile Include="Clicker2HUD.cpp">
       <Filter>Clicker2</Filter>
     </ClCompile>
+    <ClCompile Include="TD2HUD.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="TD2GameState.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="BulletT.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Demo\Player.h">
@@ -427,6 +436,18 @@
     </ClInclude>
     <ClInclude Include="Clicker2HUD.h">
       <Filter>Clicker2</Filter>
+    </ClInclude>
+    <ClInclude Include="TD2HUD.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="TD2GameState.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="TD2WaveData.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletT.h">
+      <Filter>TowerDefense2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
