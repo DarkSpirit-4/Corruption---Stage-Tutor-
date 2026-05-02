@@ -174,7 +174,7 @@
     <ClCompile Include="Clicker2Scene.cpp">
       <Filter>Clicker2</Filter>
     </ClCompile>
-    <ClCompile Include="Cliquer2Logic.cpp">
+    <ClCompile Include="Clicker2Logic.cpp">
       <Filter>Clicker2</Filter>
     </ClCompile>
     <ClCompile Include="GemComponent.cpp">
@@ -224,6 +224,9 @@
     </ClCompile>
     <ClCompile Include="TDSMap.cpp">
       <Filter>TopDownShooter</Filter>
+    </ClCompile>
+    <ClCompile Include="Clicker2HUD.cpp">
+      <Filter>Clicker2</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -421,6 +424,9 @@
     </ClInclude>
     <ClInclude Include="TDSMap.h">
       <Filter>TopDownShooter</Filter>
+    </ClInclude>
+    <ClInclude Include="Clicker2HUD.h">
+      <Filter>Clicker2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
