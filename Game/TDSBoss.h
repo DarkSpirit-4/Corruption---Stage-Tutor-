@@ -18,8 +18,11 @@ namespace TopDown {
         float    radius = 45.f;
         float    speed = 55.f;
         int      score = 2000;
+
         Texture* texture = nullptr;
-        Texture* textureMachine = nullptr; 
+        Texture* textureMachine = nullptr;
+        Texture* bulletTex = nullptr;
+
         TDSMap* mapRef = nullptr;
 
         bool IsDead() const { return phase == BossPhase::Dead; }

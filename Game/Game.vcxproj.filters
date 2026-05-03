@@ -1,481 +1,153 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="Tower Defence">
-      <UniqueIdentifier>{62f3db49-e692-4bae-9d1b-c6910e966ea0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Bullet Hell">
-      <UniqueIdentifier>{6b201399-890a-4660-90f4-bc19139606a5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Clicker">
-      <UniqueIdentifier>{6470955a-c6f0-495a-b3f3-4129bdfc1c82}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="BulletHell2">
-      <UniqueIdentifier>{8d0e7ef1-251a-4b0d-8dec-b34a4907ffb4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="TowerDefense2">
-      <UniqueIdentifier>{e9a4324c-9616-4527-8ea9-26db8e7b4c6c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Clicker2">
-      <UniqueIdentifier>{36218aff-5ef2-4c9d-af54-65139ec78043}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Match3">
-      <UniqueIdentifier>{9d27f007-98e8-4fad-836c-0b639ef19ac2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="TopDownShooter">
-      <UniqueIdentifier>{f4c24e90-0891-4178-9c98-614a5e195c87}</UniqueIdentifier>
-    </Filter>
+    <ClCompile Include="AutoClickerComponent.cpp" />
+    <ClCompile Include="BaseT.cpp" />
+    <ClCompile Include="BaseTowerComponent.cpp" />
+    <ClCompile Include="BH2_Asteroid.cpp" />
+    <ClCompile Include="BH2_AsteroidSpawner.cpp" />
+    <ClCompile Include="BH2_Bullet.cpp" />
+    <ClCompile Include="BH2_BulletHellSpawner.cpp" />
+    <ClCompile Include="BH2_Enemy.cpp" />
+    <ClCompile Include="BH2_EnemyShooter.cpp" />
+    <ClCompile Include="BH2_GameManager.cpp" />
+    <ClCompile Include="BH2_Health.cpp" />
+    <ClCompile Include="BH2_LaserTrap.cpp" />
+    <ClCompile Include="BH2_Shooter.cpp" />
+    <ClCompile Include="BHCollisionSystem.cpp" />
+    <ClCompile Include="BHGameState.cpp" />
+    <ClCompile Include="BHHUD.cpp" />
+    <ClCompile Include="BHWaveManager.cpp" />
+    <ClCompile Include="BulletS.cpp" />
+    <ClCompile Include="BulletT.cpp" />
+    <ClCompile Include="ButtonComponent.cpp" />
+    <ClCompile Include="CellType.cpp" />
+    <ClCompile Include="Clicker2HUD.cpp" />
+    <ClCompile Include="Clicker2Scene.cpp" />
+    <ClCompile Include="ClickerComponent.cpp" />
+    <ClCompile Include="ClickerHUD.cpp" />
+    <ClCompile Include="ClickerScene.cpp" />
+    <ClCompile Include="Clicker2Logic.cpp" />
+    <ClCompile Include="EnemyComponent.cpp" />
+    <ClCompile Include="EnemyS.cpp" />
+    <ClCompile Include="EnemySpawnerT.cpp" />
+    <ClCompile Include="EnemyT.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="GemComponent.cpp" />
+    <ClCompile Include="GridRenderer.cpp" />
+    <ClCompile Include="HUDComponent.cpp" />
+    <ClCompile Include="include\Demo\Tile.cpp" />
+    <ClCompile Include="BulletHellSceneS.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MapRenderer.cpp" />
+    <ClCompile Include="Match3GameState.cpp" />
+    <ClCompile Include="Match3HUDComponent.cpp" />
+    <ClCompile Include="Match3Scene.cpp" />
+    <ClCompile Include="MenuScene.cpp" />
+    <ClCompile Include="PlacementComponent.cpp" />
+    <ClCompile Include="ProjectileComponent.cpp" />
+    <ClCompile Include="Scenes\Demo\DemoScene.cpp" />
+    <ClCompile Include="PlayerS.cpp" />
+    <ClCompile Include="SpawnFlusher.cpp" />
+    <ClCompile Include="SpawnQueue.cpp" />
+    <ClCompile Include="TDSBoss.cpp" />
+    <ClCompile Include="TD2GameState.cpp" />
+    <ClCompile Include="TD2HUD.cpp" />
+    <ClCompile Include="TDSBullet.cpp" />
+    <ClCompile Include="TDSCollision.cpp" />
+    <ClCompile Include="TDSDrop.cpp" />
+    <ClCompile Include="TDSEnemy.cpp" />
+    <ClCompile Include="TDSGameState.cpp" />
+    <ClCompile Include="TDSHUD.cpp" />
+    <ClCompile Include="TDSMap.cpp" />
+    <ClCompile Include="TDSParticle.cpp" />
+    <ClCompile Include="TDSPlayer.cpp" />
+    <ClCompile Include="TDSWaveManager.cpp" />
+    <ClCompile Include="TDSWeapon.cpp" />
+    <ClCompile Include="TopDownScene.cpp" />
+    <ClCompile Include="TowerComponent.cpp" />
+    <ClCompile Include="TowerDefense2Scene.cpp" />
+    <ClCompile Include="TowerDefenseScene.cpp" />
+    <ClCompile Include="TowerPlacementSystem.cpp" />
+    <ClCompile Include="TurretT.cpp" />
+    <ClCompile Include="WaveManager.cpp" />
+    <ClCompile Include="MenuLabelComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="include\Demo\Tile.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Scenes\Demo\DemoScene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerS.cpp">
-      <Filter>Bullet Hell</Filter>
-    </ClCompile>
-    <ClCompile Include="BulletHellSceneS.cpp">
-      <Filter>Bullet Hell</Filter>
-    </ClCompile>
-    <ClCompile Include="BulletS.cpp">
-      <Filter>Bullet Hell</Filter>
-    </ClCompile>
-    <ClCompile Include="TowerDefenseScene.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="GridRenderer.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="CellType.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="MenuScene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="WaveManager.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="TowerPlacementSystem.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="TowerComponent.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyComponent.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="ButtonComponent.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ClickerComponent.cpp">
-      <Filter>Clicker</Filter>
-    </ClCompile>
-    <ClCompile Include="SpawnQueue.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="SpawnFlusher.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="ProjectileComponent.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="HUDComponent.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="GameState.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="BaseTowerComponent.cpp">
-      <Filter>Tower Defence</Filter>
-    </ClCompile>
-    <ClCompile Include="BHGameState.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyS.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BHWaveManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BHCollisionSystem.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BHHUD.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_Asteroid.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_AsteroidSpawner.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_Bullet.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_BulletHellSpawner.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_Enemy.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_EnemyShooter.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_GameManager.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_Health.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_LaserTrap.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="BH2_Shooter.cpp">
-      <Filter>BulletHell2</Filter>
-    </ClCompile>
-    <ClCompile Include="TowerDefense2Scene.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="MapRenderer.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyT.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="TurretT.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemySpawnerT.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="BaseT.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="PlacementComponent.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="Clicker2Scene.cpp">
-      <Filter>Clicker2</Filter>
-    </ClCompile>
-    <ClCompile Include="Clicker2Logic.cpp">
-      <Filter>Clicker2</Filter>
-    </ClCompile>
-    <ClCompile Include="GemComponent.cpp">
-      <Filter>Match3</Filter>
-    </ClCompile>
-    <ClCompile Include="Match3Scene.cpp">
-      <Filter>Match3</Filter>
-    </ClCompile>
-    <ClCompile Include="Match3GameState.cpp">
-      <Filter>Match3</Filter>
-    </ClCompile>
-    <ClCompile Include="Match3HUDComponent.cpp">
-      <Filter>Match3</Filter>
-    </ClCompile>
-    <ClCompile Include="ClickerScene.cpp">
-      <Filter>Clicker</Filter>
-    </ClCompile>
-    <ClCompile Include="AutoClickerComponent.cpp">
-      <Filter>Clicker</Filter>
-    </ClCompile>
-    <ClCompile Include="ClickerHUD.cpp">
-      <Filter>Clicker</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSWaveManager.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSPlayer.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSHUD.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSGameState.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSEnemy.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSCollision.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSBullet.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TopDownScene.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSMap.cpp">
-      <Filter>TopDownShooter</Filter>
-    </ClCompile>
-    <ClCompile Include="Clicker2HUD.cpp">
-      <Filter>Clicker2</Filter>
-    </ClCompile>
-<<<<<<< HEAD
-    <ClCompile Include="TDSWeapon.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSDrop.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSParticle.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TDSBoss.cpp">
-      <Filter>Source Files</Filter>
-=======
-    <ClCompile Include="TD2HUD.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="TD2GameState.cpp">
-      <Filter>TowerDefense2</Filter>
-    </ClCompile>
-    <ClCompile Include="BulletT.cpp">
-      <Filter>TowerDefense2</Filter>
->>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="include\Demo\Player.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="include\Demo\Tile.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Scenes\Demo\DemoScene.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerS.h">
-      <Filter>Bullet Hell</Filter>
-    </ClInclude>
-    <ClInclude Include="BulletS.h">
-      <Filter>Bullet Hell</Filter>
-    </ClInclude>
-    <ClInclude Include="BulletHellSceneS.h">
-      <Filter>Bullet Hell</Filter>
-    </ClInclude>
-    <ClInclude Include="GridRenderer.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="CellType.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="TowerDefenseScene.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="MenuScene.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyComponent.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="TowerComponent.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="TowerPlacementSystem.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="WaveManager.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="ClickerComponent.h">
-      <Filter>Clicker</Filter>
-    </ClInclude>
-    <ClInclude Include="ButtonComponent.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SpawnQueue.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="SpawnFlusher.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="ProjectileComponent.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="HUDComponent.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="GameState.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="BaseTowerComponent.h">
-      <Filter>Tower Defence</Filter>
-    </ClInclude>
-    <ClInclude Include="BHGameState.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyS.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BHWaveManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BHCollisionSystem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BHHUD.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Asteroid.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_AsteroidSpawner.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Bullet.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_BulletHellSpawner.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Enemy.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_EnemyShooter.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_GameManager.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Health.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_LaserTrap.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Player.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BH2_Shooter.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="BulletHell2Scene.h">
-      <Filter>BulletHell2</Filter>
-    </ClInclude>
-    <ClInclude Include="TowerDefense2Scene.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="MapRenderer.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyT.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="TurretT.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemySpawnerT.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="BaseT.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="MapData.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="PlacementComponent.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="Clicker2Scene.h">
-      <Filter>Clicker2</Filter>
-    </ClInclude>
-    <ClInclude Include="Clicker2Logic.h">
-      <Filter>Clicker2</Filter>
-    </ClInclude>
-    <ClInclude Include="GemComponent.h">
-      <Filter>Match3</Filter>
-    </ClInclude>
-    <ClInclude Include="Match3Scene.h">
-      <Filter>Match3</Filter>
-    </ClInclude>
-    <ClInclude Include="Match3GameState.h">
-      <Filter>Match3</Filter>
-    </ClInclude>
-    <ClInclude Include="Match3HUDComponent.h">
-      <Filter>Match3</Filter>
-    </ClInclude>
-    <ClInclude Include="ClickerScene.h">
-      <Filter>Clicker</Filter>
-    </ClInclude>
-    <ClInclude Include="AutoClickerComponent.h">
-      <Filter>Clicker</Filter>
-    </ClInclude>
-    <ClInclude Include="ClickerHUD.h">
-      <Filter>Clicker</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSBullet.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSCollision.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSEnemy.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSGameState.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSHUD.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSPlayer.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSWaveManager.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TopDownScene.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSMap.h">
-      <Filter>TopDownShooter</Filter>
-    </ClInclude>
-    <ClInclude Include="Clicker2HUD.h">
-      <Filter>Clicker2</Filter>
-    </ClInclude>
-<<<<<<< HEAD
-    <ClInclude Include="TDSWeapon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSDrop.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSParticle.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TDSBoss.h">
-      <Filter>Header Files</Filter>
-=======
-    <ClInclude Include="TD2HUD.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="TD2GameState.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="TD2WaveData.h">
-      <Filter>TowerDefense2</Filter>
-    </ClInclude>
-    <ClInclude Include="BulletT.h">
-      <Filter>TowerDefense2</Filter>
->>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
-    </ClInclude>
+    <ClInclude Include="AutoClickerComponent.h" />
+    <ClInclude Include="BaseT.h" />
+    <ClInclude Include="BaseTowerComponent.h" />
+    <ClInclude Include="BH2_Asteroid.h" />
+    <ClInclude Include="BH2_AsteroidSpawner.h" />
+    <ClInclude Include="BH2_Bullet.h" />
+    <ClInclude Include="BH2_BulletHellSpawner.h" />
+    <ClInclude Include="BH2_Enemy.h" />
+    <ClInclude Include="BH2_EnemyShooter.h" />
+    <ClInclude Include="BH2_GameManager.h" />
+    <ClInclude Include="BH2_Health.h" />
+    <ClInclude Include="BH2_LaserTrap.h" />
+    <ClInclude Include="BH2_Player.h" />
+    <ClInclude Include="BH2_Shooter.h" />
+    <ClInclude Include="BHCollisionSystem.h" />
+    <ClInclude Include="BHGameState.h" />
+    <ClInclude Include="BHHUD.h" />
+    <ClInclude Include="BHWaveManager.h" />
+    <ClInclude Include="BulletHell2Scene.h" />
+    <ClInclude Include="BulletS.h" />
+    <ClInclude Include="BulletT.h" />
+    <ClInclude Include="ButtonComponent.h" />
+    <ClInclude Include="CellType.h" />
+    <ClInclude Include="Clicker2HUD.h" />
+    <ClInclude Include="Clicker2Logic.h" />
+    <ClInclude Include="Clicker2Scene.h" />
+    <ClInclude Include="ClickerComponent.h" />
+    <ClInclude Include="ClickerHUD.h" />
+    <ClInclude Include="ClickerScene.h" />
+    <ClInclude Include="EnemyComponent.h" />
+    <ClInclude Include="EnemyS.h" />
+    <ClInclude Include="EnemySpawnerT.h" />
+    <ClInclude Include="EnemyT.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="GemComponent.h" />
+    <ClInclude Include="GridRenderer.h" />
+    <ClInclude Include="HUDComponent.h" />
+    <ClInclude Include="include\Demo\Player.h" />
+    <ClInclude Include="include\Demo\Tile.h" />
+    <ClInclude Include="MapData.h" />
+    <ClInclude Include="MapRenderer.h" />
+    <ClInclude Include="Match3GameState.h" />
+    <ClInclude Include="Match3HUDComponent.h" />
+    <ClInclude Include="Match3Scene.h" />
+    <ClInclude Include="MenuScene.h" />
+    <ClInclude Include="PlacementComponent.h" />
+    <ClInclude Include="ProjectileComponent.h" />
+    <ClInclude Include="Scenes\Demo\DemoScene.h" />
+    <ClInclude Include="BulletHellSceneS.h" />
+    <ClInclude Include="PlayerS.h" />
+    <ClInclude Include="SpawnFlusher.h" />
+    <ClInclude Include="SpawnQueue.h" />
+    <ClInclude Include="TDSBoss.h" />
+    <ClInclude Include="TD2GameState.h" />
+    <ClInclude Include="TD2HUD.h" />
+    <ClInclude Include="TD2WaveData.h" />
+    <ClInclude Include="TDSBullet.h" />
+    <ClInclude Include="TDSCollision.h" />
+    <ClInclude Include="TDSDrop.h" />
+    <ClInclude Include="TDSEnemy.h" />
+    <ClInclude Include="TDSGameState.h" />
+    <ClInclude Include="TDSHUD.h" />
+    <ClInclude Include="TDSMap.h" />
+    <ClInclude Include="TDSParticle.h" />
+    <ClInclude Include="TDSPlayer.h" />
+    <ClInclude Include="TDSWaveManager.h" />
+    <ClInclude Include="TDSWeapon.h" />
+    <ClInclude Include="TopDownScene.h" />
+    <ClInclude Include="TowerComponent.h" />
+    <ClInclude Include="TowerDefense2Scene.h" />
+    <ClInclude Include="TowerDefenseScene.h" />
+    <ClInclude Include="TowerPlacementSystem.h" />
+    <ClInclude Include="TurretT.h" />
+    <ClInclude Include="WaveManager.h" />
+    <ClInclude Include="MenuLabelComponent.h" />
   </ItemGroup>
 </Project>

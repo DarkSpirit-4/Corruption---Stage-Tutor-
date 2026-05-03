@@ -137,6 +137,7 @@
     <ClCompile Include="Match3GameState.cpp" />
     <ClCompile Include="Match3HUDComponent.cpp" />
     <ClCompile Include="Match3Scene.cpp" />
+    <ClCompile Include="MenuLabelComponent.cpp" />
     <ClCompile Include="MenuScene.cpp" />
     <ClCompile Include="PlacementComponent.cpp" />
     <ClCompile Include="ProjectileComponent.cpp" />
@@ -211,6 +212,7 @@
     <ClInclude Include="Match3GameState.h" />
     <ClInclude Include="Match3HUDComponent.h" />
     <ClInclude Include="Match3Scene.h" />
+    <ClInclude Include="MenuLabelComponent.h" />
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="PlacementComponent.h" />
     <ClInclude Include="ProjectileComponent.h" />

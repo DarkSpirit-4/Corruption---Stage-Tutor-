@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 #include "Core/Component.h"
 #include "Maths/Vector2.h"
-#include "Assets/Texture.h"
 #include <SFML/Graphics.hpp>
+#include "Assets/Texture.h"
 
 namespace TopDown {
 
@@ -11,12 +11,13 @@ namespace TopDown {
     class TDSPlayer : public Component
     {
     public:
-        float speed = 250.f;
-        float hp = 5.f;
-        float maxHp = 5.f;
-        float radius = 20.f;
+        float    speed = 250.f;
+        float    hp = 5.f;
+        float    maxHp = 5.f;
+        float    radius = 20.f;
 
         Texture* texture = nullptr;
+        Texture* bulletTex = nullptr;   // ← cannonBall.png
         TDSMap* mapRef = nullptr;
 
         void TakeHit(float dmg);

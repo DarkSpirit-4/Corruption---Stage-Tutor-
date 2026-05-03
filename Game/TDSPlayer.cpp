@@ -107,40 +107,38 @@ namespace TopDown {
         if (gs.reloading) return;
         if (gs.currentWeapon.currentAmmo <= 0)
         {
-            // Rechargement auto
             gs.reloading = true;
             gs.reloadTimer = 0.f;
             return;
         }
-
         gs.currentWeapon.currentAmmo--;
 
         Scene* scene = GetOwner()->GetScene();
         Maths::Vector2f pos = GetOwner()->GetPosition();
         float           rad = angle * PI / 180.f;
         auto* map = mapRef;
+        auto            btex = bulletTex; 
         auto& weap = gs.currentWeapon;
-
-        int   pellets = weap.pellets;
-        float spread = weap.spread;
-        float bSpeed = weap.bulletSpeed;
-        float damage = weap.damage;
+        int             pellets = weap.pellets;
+        float           spread = weap.spread;
+        float           bSpeed = weap.bulletSpeed;
+        float           damage = weap.damage;
 
         for (int i = 0; i < pellets; i++)
         {
             float offset = pellets > 1 ? (i - pellets / 2) * spread * PI / 180.f : 0.f;
-            // Légère imprécision pour la mitrailleuse
             if (weap.type == WeaponType::MachineGun)
                 offset += ((std::rand() % 100) - 50) * 0.001f * spread;
-            float  a = rad + offset;
-            Maths::Vector2f dir = { std::cos(a), std::sin(a) };
+
+            float           a = rad + offset;
+            Maths::Vector2f dir = Maths::Vector2f(std::cos(a), std::sin(a));
 
             static int bid = 0;
             TowerDefence::SpawnQueue::Get().Push(
-                [scene, pos, dir, map, bSpeed, damage, bid_val = bid++]()
+                [scene, pos, dir, map, btex, bSpeed, damage, bid_val = bid++]()
                 {
                     auto* obj = scene->CreateGameObject("PBullet_" + std::to_string(bid_val));
-                    obj->SetPosition({ pos.x + dir.x * 35.f, pos.y + dir.y * 35.f });
+                    obj->SetPosition(Maths::Vector2f(pos.x + dir.x * 35.f, pos.y + dir.y * 35.f));
                     auto* b = obj->CreateComponent<TDSBullet>();
                     b->direction = dir;
                     b->speed = bSpeed;
@@ -148,6 +146,7 @@ namespace TopDown {
                     b->radius = 5.f;
                     b->damage = damage;
                     b->mapRef = map;
+                    b->texture = btex;   
                 });
         }
     }

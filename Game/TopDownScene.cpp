@@ -1,4 +1,4 @@
-#include "TopDownScene.h"
+ï»¿#include "TopDownScene.h"
 #include "TDSPlayer.h"
 #include "TDSWaveManager.h"
 #include "TDSCollision.h"
@@ -31,34 +31,35 @@ namespace TopDown {
         // Map
         auto* mapComp = CreateGameObject("Map")->CreateComponent<TDSMap>();
 
-        // Joueur
+        // Textures joueur et balle
         auto* pTex = assets ? assets->LoadAsset<Texture>("hitman1_gun.png") : nullptr;
+        auto* bTex = assets ? assets->LoadAsset<Texture>("cannonBall.png") : nullptr;
+
+        // Joueur
         auto* pObj = CreateGameObject("Player");
         auto* player = pObj->CreateComponent<TDSPlayer>();
         player->mapRef = mapComp;
-        if (pTex) player->texture = pTex;
-        pObj->SetPosition({ 850.f, 1050.f });
+        player->texture = pTex;
+        player->bulletTex = bTex;   // â† sprite balle
+        pObj->SetPosition(Maths::Vector2f(850.f, 1050.f));
 
-        // Systèmes
+        // SystÃ¨mes
         CreateGameObject("WaveManager")->CreateComponent<TDSWaveManager>();
         CreateGameObject("Collision")->CreateComponent<TDSCollision>();
         CreateGameObject("HUD")->CreateComponent<TDSHUD>();
-
-        // Système de particules global
         CreateGameObject("Particles")->CreateComponent<TDSParticleSystem>();
     }
 
     void TopDownScene::Update(const float dt) const
     {
-      //  TowerDefence::SpawnQueue::Get().Flush();
         Scene::Update(dt);
 
-        // Caméra suit le joueur
+        // CamÃ©ra suit le joueur
         GameObject* player = FindGameObject("Player");
         if (player)
             m_camera.setCenter({ player->GetPosition().x, player->GetPosition().y });
 
-        // Shake de caméra
+        // Shake de camÃ©ra
         auto& gs = TDSGameState::Get();
         if (gs.cameraShake > 0.f)
         {
