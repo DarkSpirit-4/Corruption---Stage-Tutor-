@@ -46,7 +46,7 @@ namespace TopDown {
         std::vector<EnemySpawn> w1;
         for (int i = 0; i < 5; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
-            w1.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  2.f,  90.f, false });
+            w1.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  2.f,  130.f, false });
         }
         for (int i = 0; i < 3; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
@@ -62,7 +62,7 @@ namespace TopDown {
         std::vector<EnemySpawn> w2;
         for (int i = 0; i < 6; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  3.f, 110.f, false });
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  3.f, 130.f, false });
         }
         for (int i = 0; i < 4; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
@@ -86,7 +86,7 @@ namespace TopDown {
         std::vector<EnemySpawn> w3;
         for (int i = 0; i < 7; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  4.f, 120.f, false });
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  4.f, 185.f, false });
         }
         for (int i = 0; i < 5; i++) {
             auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
@@ -110,7 +110,7 @@ namespace TopDown {
 
     void TDSWaveManager::Start()
     {
-        // Récupérer la map EN PREMIER, avant BuildWaves
+
         Scene* scene = GetOwner()->GetScene();
         for (const auto& go : scene->GetGameObjects())
         {
@@ -128,6 +128,7 @@ namespace TopDown {
         texSoldierGun = assets->LoadAsset<Texture>("soldier1_gun.png");
         texBossStand = assets->LoadAsset<Texture>("robot1_gun.png");
         texBossMachine = assets->LoadAsset<Texture>("robot1_machine.png");
+        texBullet = assets->LoadAsset<Texture>("cannonBall.png");
     }
 
     // ─── AllEnemiesAndBossDead ───────────────────────────────────────────────
@@ -239,14 +240,16 @@ namespace TopDown {
             class Texture* etex = enemyTex;
 
             TowerDefence::SpawnQueue::Get().Push([scene, map,
-                tb = texBossStand, tbm = texBossMachine]()
+                tb = texBossStand, tbm = texBossMachine, tbullet = texBullet]()
                 {
                     auto* obj = scene->CreateGameObject("Boss");
                     obj->SetPosition(Maths::Vector2f(960.f, 960.f));
                     auto* boss = obj->CreateComponent<TDSBoss>();
                     boss->mapRef = map;
-                    boss->texture = tb;  
-                    boss->textureMachine = tbm;  
+                    boss->texture = tb;
+                    boss->textureMachine = tbm;
+					boss->bulletTex = tbullet;
+
                 });
 
             return;
@@ -268,7 +271,7 @@ namespace TopDown {
 
         static int eid = 0;
 
-        TowerDefence::SpawnQueue::Get().Push([scene, sp, map, ts = texStand, th = texHold, tsol = texSoldier, tsolg = texSoldierGun,
+        TowerDefence::SpawnQueue::Get().Push([scene, sp, map, ts = texStand, th = texHold, tsol = texSoldier, tsolg = texSoldierGun, tbullet = texBullet,
             eid_val = eid++]() {
 
                 auto* obj = scene->CreateGameObject("Enemy_" + std::to_string(eid_val));
@@ -279,6 +282,7 @@ namespace TopDown {
                 e->maxHp = sp.hp;
                 e->speed = sp.speed;
                 e->mapRef = map;
+                e->bulletTex = tbullet;
                 e->spawnedInHouse = sp.inHouse;
 
                 // Assign textures selon le type
@@ -303,9 +307,9 @@ namespace TopDown {
                 case TDSEnemyType::Chaser:
                     e->detectionRange = 300.f; e->attackRange = 35.f; break;
                 case TDSEnemyType::Patrol:
-                    e->detectionRange = 250.f; e->attackRange = 190.f; break;
+                    e->detectionRange = 400.f; e->attackRange = 320.f; break;
                 default:
-                    e->detectionRange = 340.f; e->attackRange = 210.f; break;
+                    e->detectionRange = 500.f; e->attackRange = 380.f; break;
                 }
             });
     }

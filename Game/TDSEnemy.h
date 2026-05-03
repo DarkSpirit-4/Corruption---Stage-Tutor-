@@ -28,6 +28,7 @@ namespace TopDown {
 
         TDSEnemyType  type = TDSEnemyType::Chaser;
         TDSMap* mapRef = nullptr;
+        Texture* bulletTex = nullptr;
 
         // Spawn context
         bool spawnedInHouse = false;  // true = idle au spawn, false = patrouille
@@ -69,7 +70,7 @@ namespace TopDown {
 
         // --- Tir ---
         float shootTimer = 0.f;
-        float shootRate = 2.f;
+        float shootRate = 0.8f;
 
         void  ShootAtPlayer(Maths::Vector2f playerPos);
         void  ShootInDirection(Maths::Vector2f dir);  // pour le Patrol shooter

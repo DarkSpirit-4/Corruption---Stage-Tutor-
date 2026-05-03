@@ -335,7 +335,7 @@ namespace TopDown {
                     obj->SetPosition(myPos);
                     auto* b = obj->CreateComponent<TDSBullet>();
                     b->direction = d;
-                    b->speed = 220.f;
+                    b->speed = 420.f;
                     b->isEnemy = true;
                     b->radius = 6.f;
                     b->damage = 1.f;
@@ -357,7 +357,7 @@ namespace TopDown {
                 obj->SetPosition(myPos);
                 auto* b = obj->CreateComponent<TDSBullet>();
                 b->direction = dir;
-                b->speed = 250.f;
+                b->speed = 420.f;
                 b->isEnemy = true;
                 b->radius = 6.f;
                 b->damage = 1.f;

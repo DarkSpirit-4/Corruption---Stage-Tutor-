@@ -11,6 +11,7 @@ namespace TopDown {
     {
     public:
         using Component::Component;
+        Texture* texture = nullptr;
 
         Maths::Vector2f direction;
         float speed = 500.f;

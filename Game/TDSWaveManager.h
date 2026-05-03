@@ -30,7 +30,7 @@ namespace TopDown {
         Texture* texSoldierGun = nullptr;
         Texture* texBossStand = nullptr; 
         Texture* texBossMachine = nullptr;   
-
+        Texture* texBullet = nullptr;
 
         void BuildWaves();
         bool AllEnemiesAndBossDead() const;
