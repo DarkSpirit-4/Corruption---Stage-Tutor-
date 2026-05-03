@@ -7,100 +7,80 @@
 
 namespace TopDown {
 
-    // -----------------------------------------------------------------------
-    //  Types d'ennemis
-    // -----------------------------------------------------------------------
-    enum class TDSEnemyType
-    {
-        Melee,      // Corps-a-corps : fonce sur le joueur et frappe au contact
-        Ranged      // Distance      : s'arrete a portee et tire des rafales
-    };
+    class TDSMap;
 
-    // -----------------------------------------------------------------------
-    //  Etats de la StateMachine
-    // -----------------------------------------------------------------------
-    enum class EnemyState
-    {
-        Idle,       // Immobile (spawn dans une maison)
-        Patrol,     // Patrouille sur un chemin (spawn dans un couloir)
-        Chase,      // Poursuit le joueur (detecte dans le rayon de detection)
-        Attack      // Attaque le joueur (a portee d'attaque)
-    };
+    enum class TDSEnemyType { Chaser, Shooter, Tank, Patrol };
+    enum class EnemyState { Idle, Patrol, Chase, Attack, LostPlayer };
 
-    // -----------------------------------------------------------------------
-    //  Composant ennemi
-    // -----------------------------------------------------------------------
     class TDSEnemy : public Component
     {
     public:
-        // --- Stats publiques (configurables par le WaveManager) ---
-        float        hp = 3.f;
-        float        maxHp = 3.f;
-        float        speed = 80.f;
-        float        radius = 20.f;
-        int          score = 100;
-        TDSEnemyType type = TDSEnemyType::Melee;
+        float         hp = 8.f;
+        float         maxHp = 8.f;
+        float         speed = 80.f;
+        float         radius = 20.f;
+        int           score = 100;
+        float detectionRange = 300.f;
+        float attackRange = 200.f;
+
+        TDSEnemyType  type = TDSEnemyType::Chaser;
         Texture* texture = nullptr;
+        TDSMap* mapRef = nullptr;
 
-        // --- Rayons de perception ---
-        float detectionRange = 200.f;   // Distance a laquelle l'ennemi "voit" le joueur
-        float attackRange = 35.f;    // Distance a laquelle l'ennemi attaque (Melee)
-        float shootRange = 250.f;   // Distance a laquelle le Ranged tire
+        // Spawn context
+        bool spawnedInHouse = false;  // true = idle au spawn, false = patrouille
 
-        // --- Waypoints de patrouille (remplis par le WaveManager) ---
-        std::vector<Maths::Vector2f> patrolPoints;
+        bool IsDead()    const { return dead; }
+        EnemyState GetState() const { return state; }
+        void TakeDamage(float dmg);
 
-        // --- Interface ---
-        bool       IsDead()     const { return m_dead; }
-        EnemyState GetState()   const { return m_state; }
-        void       TakeDamage(float dmg);
-
-        // Initialise l'etat de depart (appele par le WaveManager apres spawn)
-        void SetInitialState(EnemyState state);
-
-        void Update(float dt)               override;
-        void Render(sf::RenderWindow* win)  override;
-        void Present()                      override;
+        void Start()  override;
+        void Update(float dt) override;
+        void Render(sf::RenderWindow* window) override;
+        void Present() override;
 
     private:
-        // --- StateMachine ---
-        EnemyState m_state = EnemyState::Idle;
-        EnemyState m_prevState = EnemyState::Idle;
+        // --- State Machine ---
+        EnemyState state = EnemyState::Idle;
+        float      stateTimer = 0.f;
 
-        void EnterState(EnemyState next);
+        // Transitions
         void UpdateIdle(float dt);
         void UpdatePatrol(float dt);
         void UpdateChase(float dt);
         void UpdateAttack(float dt);
+        void UpdateLostPlayer(float dt);
 
-        // --- Logique interne ---
-        bool  FindPlayer(Maths::Vector2f& outPos) const;
-        float DistToPlayer()                      const;
-        void  MoveToward(Maths::Vector2f target, float dt);
-        void  ShootAt(Maths::Vector2f target);
-        void  MeleeHit();
+        void SetState(EnemyState newState);
+        bool CanSeePlayer(Maths::Vector2f playerPos) const;
 
         // --- Patrol ---
-        int   m_patrolIdx = 0;
-        float m_patrolWaitTime = 0.f;   // temps d'attente au waypoint
+        std::vector<Maths::Vector2f> patrolPoints;
+        int   patrolIdx = 0;
+        bool  patrolForward = true;
+        void  BuildPatrolPoints();
+        void  MoveToward(Maths::Vector2f target, float dt);
 
-        // --- Combat ---
-        float m_shootTimer = 0.f;
-        float m_shootRate = 1.8f;    // secondes entre deux tirs (Ranged)
-        float m_attackTimer = 0.f;
-        float m_attackRate = 0.8f;    // secondes entre deux frappes (Melee)
+        // --- LostPlayer ---
+        Maths::Vector2f lastKnownPlayerPos = Maths::Vector2f(0.f, 0.f);
+        float           lostTimer = 0.f;
 
-        // --- Perte de vue (Chase -> Patrol apres X secondes sans voir le joueur) ---
-        float           m_lostSightTimer = 0.f;
-        Maths::Vector2f m_lastKnownPlayerPos = {};  // derniere position connue du joueur
-        static constexpr float LOST_SIGHT_DELAY = 3.f;
+        // --- Tir ---
+        float shootTimer = 0.f;
+        float shootRate = 2.f;
+
+        void  ShootAtPlayer(Maths::Vector2f playerPos);
+        void  ShootInDirection(Maths::Vector2f dir);  // pour le Patrol shooter
+
+        // --- Mouvement avec collision ---
+        void MoveWithCollision(Maths::Vector2f delta, float dt);
 
         // --- Rendu ---
-        float m_angle = 0.f;   // rotation du sprite en degres
+        float angle = 0.f;
+        bool  dead = false;
+        bool  done = false;
 
-        // --- Etat de vie ---
-        bool m_dead = false;
-        bool m_done = false;    // sorti de la map
+        // Flash rouge quand touché
+        float hitFlash = 0.f;
     };
-
 }

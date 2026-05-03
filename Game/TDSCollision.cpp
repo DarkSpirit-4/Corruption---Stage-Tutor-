@@ -1,10 +1,16 @@
 #include "TDSCollision.h"
 #include "TDSBullet.h"
 #include "TDSEnemy.h"
+#include "TDSBoss.h"
 #include "TDSPlayer.h"
+#include "TDSDrop.h"
+#include "TDSParticle.h"
+#include "TDSGameState.h"
+#include "SpawnQueue.h"
 #include "Core/Scene.h"
 #include "Core/GameObject.h"
 #include <cmath>
+#include <cstdlib>
 
 namespace TopDown {
 
@@ -14,24 +20,57 @@ namespace TopDown {
         return std::sqrt(dx * dx + dy * dy);
     }
 
+    // Chance de drop à la mort d'un ennemi
+    static void TrySpawnDrop(Scene* scene, Maths::Vector2f pos, bool isBoss = false)
+    {
+        if (isBoss) return; // le boss gère ses propres drops
+
+        int roll = std::rand() % 100;
+        DropType dt;
+        bool spawn = true;
+
+        if (roll < 15) dt = DropType::Health;
+        else if (roll < 30) dt = DropType::Ammo;
+        else if (roll < 35) dt = DropType::ScoreMultiplier;
+        else if (roll < 38) dt = DropType::Shotgun;
+        else if (roll < 40) dt = DropType::MachineGun;
+        else                spawn = false;
+
+        if (!spawn) return;
+
+        TowerDefence::SpawnQueue::Get().Push([scene, pos, dt]()
+            {
+                auto* obj = scene->CreateGameObject("Drop");
+                obj->SetPosition(pos);
+                auto* drop = obj->CreateComponent<TDSDrop>();
+                drop->dropType = dt;
+            });
+    }
+
     void TDSCollision::Update(float dt)
     {
         Scene* scene = GetOwner()->GetScene();
         const auto& gos = scene->GetGameObjects();
 
-        // --- Trouve le joueur ---
+        // Trouve joueur et système de particules
         TDSPlayer* player = nullptr;
-        Maths::Vector2f playerPos = {};
-        float           playerRad = 18.f;
+        Maths::Vector2f     playerPos = {};
+        float               playerRad = 18.f;
+        TDSParticleSystem* particles = nullptr;
 
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
-            player = go->GetComponent<TDSPlayer>();
-            if (player) { playerPos = go->GetPosition(); playerRad = player->radius; break; }
+            if (!player)
+            {
+                player = go->GetComponent<TDSPlayer>();
+                if (player) { playerPos = go->GetPosition(); playerRad = player->radius; }
+            }
+            if (!particles)
+                particles = go->GetComponent<TDSParticleSystem>();
         }
 
-        // --- Balles vs ennemis / joueur ---
+        // Balles vs ennemis / boss / joueur
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
@@ -42,24 +81,43 @@ namespace TopDown {
 
             if (!bullet->isEnemy)
             {
-                // Balles du joueur -> ennemis
+                // Balle joueur vs ennemi
                 for (const auto& go2 : gos)
                 {
                     if (go2->IsMarkedForDeletion()) continue;
                     auto* enemy = go2->GetComponent<TDSEnemy>();
-                    if (!enemy || enemy->IsDead()) continue;
-
-                    if (Dist(bPos, go2->GetPosition()) < bullet->radius + enemy->radius)
+                    if (enemy && !enemy->IsDead())
                     {
-                        enemy->TakeDamage(bullet->damage);
-                        go->MarkForDeletion();
-                        break;
+                        if (Dist(bPos, go2->GetPosition()) < bullet->radius + enemy->radius)
+                        {
+                            Maths::Vector2f ep = go2->GetPosition();
+                            bool wasDead = false;
+                            float prevHp = enemy->hp;
+                            enemy->TakeDamage(bullet->damage);
+                            if (particles) particles->EmitBlood(ep, 6);
+                            if (!wasDead && enemy->IsDead())
+                                TrySpawnDrop(scene, ep);
+                            go->MarkForDeletion();
+                            break;
+                        }
+                    }
+
+                    // Balle joueur vs boss
+                    auto* boss = go2->GetComponent<TDSBoss>();
+                    if (boss && !boss->IsDead())
+                    {
+                        if (Dist(bPos, go2->GetPosition()) < bullet->radius + boss->radius)
+                        {
+                            boss->TakeDamage(bullet->damage);
+                            go->MarkForDeletion();
+                            break;
+                        }
                     }
                 }
             }
             else
             {
-                // Balles ennemies -> joueur
+                // Balle ennemie vs joueur
                 if (player && !player->IsDead())
                 {
                     if (Dist(bPos, playerPos) < bullet->radius + playerRad)
@@ -71,24 +129,21 @@ namespace TopDown {
             }
         }
 
-        // --- Contact direct : Melee en etat Attack vs joueur ---
-        // (le Ranged ne fait de degats qu'avec ses balles)
+        // Chaser vs joueur (contact direct)
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
             auto* enemy = go->GetComponent<TDSEnemy>();
-            if (!enemy || enemy->IsDead()) continue;
-            if (enemy->type != TDSEnemyType::Melee) continue;
-            if (enemy->GetState() != EnemyState::Attack) continue;
+            if (!enemy || enemy->IsDead() || enemy->type != TDSEnemyType::Chaser) continue;
+            if (!player || player->IsDead()) continue;
 
-            if (player && !player->IsDead())
+            if (Dist(go->GetPosition(), playerPos) < enemy->radius + playerRad)
             {
-                if (Dist(go->GetPosition(), playerPos) < enemy->radius + playerRad)
-                {
-                    player->TakeHit(1.f);
-                    // Le Melee ne se suicide plus : il recule un peu
-                    // (la logique de recul peut etre ajoutee ici si besoin)
-                }
+                Maths::Vector2f ep = go->GetPosition();
+                player->TakeHit(1.f);
+                enemy->TakeDamage(999.f);
+                TrySpawnDrop(scene, ep);
+                if (particles) particles->EmitBlood(ep, 8);
             }
         }
     }

@@ -228,6 +228,18 @@
     <ClCompile Include="Clicker2HUD.cpp">
       <Filter>Clicker2</Filter>
     </ClCompile>
+    <ClCompile Include="TDSWeapon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSDrop.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSParticle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TDSBoss.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Demo\Player.h">
@@ -427,6 +439,18 @@
     </ClInclude>
     <ClInclude Include="Clicker2HUD.h">
       <Filter>Clicker2</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSWeapon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSDrop.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSParticle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TDSBoss.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -12,7 +12,6 @@ namespace TopDown {
     {
     public:
         float speed = 250.f;
-        float fireRate = 0.15f;
         float hp = 5.f;
         float maxHp = 5.f;
         float radius = 20.f;
@@ -28,13 +27,15 @@ namespace TopDown {
         void Render(sf::RenderWindow* window) override;
 
     private:
-        float fireTimer = 0.f;
         float hitCooldown = 0.f;
         float angle = 0.f;
+        float fireTimer = 0.f;
 
         void HandleMovement(float dt);
         void HandleAiming();
         void HandleShooting(float dt);
+        void HandleReload(float dt);
+        void HandlePickups();
         void Shoot();
     };
 
