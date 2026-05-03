@@ -144,12 +144,9 @@
     <ClCompile Include="PlayerS.cpp" />
     <ClCompile Include="SpawnFlusher.cpp" />
     <ClCompile Include="SpawnQueue.cpp" />
-<<<<<<< HEAD
     <ClCompile Include="TDSBoss.cpp" />
-=======
     <ClCompile Include="TD2GameState.cpp" />
     <ClCompile Include="TD2HUD.cpp" />
->>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
     <ClCompile Include="TDSBullet.cpp" />
     <ClCompile Include="TDSCollision.cpp" />
     <ClCompile Include="TDSDrop.cpp" />
@@ -222,13 +219,10 @@
     <ClInclude Include="PlayerS.h" />
     <ClInclude Include="SpawnFlusher.h" />
     <ClInclude Include="SpawnQueue.h" />
-<<<<<<< HEAD
     <ClInclude Include="TDSBoss.h" />
-=======
     <ClInclude Include="TD2GameState.h" />
     <ClInclude Include="TD2HUD.h" />
     <ClInclude Include="TD2WaveData.h" />
->>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
     <ClInclude Include="TDSBullet.h" />
     <ClInclude Include="TDSCollision.h" />
     <ClInclude Include="TDSDrop.h" />
