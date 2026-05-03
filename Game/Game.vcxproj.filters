@@ -228,6 +228,7 @@
     <ClCompile Include="Clicker2HUD.cpp">
       <Filter>Clicker2</Filter>
     </ClCompile>
+<<<<<<< HEAD
     <ClCompile Include="TDSWeapon.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -239,6 +240,16 @@
     </ClCompile>
     <ClCompile Include="TDSBoss.cpp">
       <Filter>Source Files</Filter>
+=======
+    <ClCompile Include="TD2HUD.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="TD2GameState.cpp">
+      <Filter>TowerDefense2</Filter>
+    </ClCompile>
+    <ClCompile Include="BulletT.cpp">
+      <Filter>TowerDefense2</Filter>
+>>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -440,6 +451,7 @@
     <ClInclude Include="Clicker2HUD.h">
       <Filter>Clicker2</Filter>
     </ClInclude>
+<<<<<<< HEAD
     <ClInclude Include="TDSWeapon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -451,6 +463,19 @@
     </ClInclude>
     <ClInclude Include="TDSBoss.h">
       <Filter>Header Files</Filter>
+=======
+    <ClInclude Include="TD2HUD.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="TD2GameState.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="TD2WaveData.h">
+      <Filter>TowerDefense2</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletT.h">
+      <Filter>TowerDefense2</Filter>
+>>>>>>> fc9be1bf14559ecb1f4adfcb4a4bc9974c48435c
     </ClInclude>
   </ItemGroup>
 </Project>
