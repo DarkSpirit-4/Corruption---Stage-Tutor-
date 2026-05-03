@@ -97,7 +97,7 @@ namespace Match3 {
         DrawText(window, "MATCH 3", lx, cy, 22, sf::Color(120, 200, 255));
         cy += 40.f;
 
-        // Séparateur
+        // Separateur
         sf::RectangleShape sep(sf::Vector2f(panelW - 24.f, 1.f));
         sep.setPosition(sf::Vector2f(lx, cy));
         sep.setFillColor(sf::Color(80, 80, 120));
