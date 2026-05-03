@@ -42,7 +42,7 @@ namespace Clicker2 {
         static constexpr int VICTORY_AMOUNT = 15000;
 
     private:
-        bool  m_canClick = true;
+        bool m_canClick = true;
         float m_autoCoinTimer = 0.0f;
         float m_iconDisplayTimer = 0.0f;
         GameObject* m_feedbackIcon = nullptr;
