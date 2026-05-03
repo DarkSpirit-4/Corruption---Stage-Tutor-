@@ -180,7 +180,7 @@ namespace TowerDefense2 {
         panel.setPosition({ 0.f, PANEL_Y });
         window->draw(panel);
 
-        // Basique
+        // Tourelle Basique
         int basicCost = gs.GetBasicTurretCost();
         bool canBasic = (gs.money >= basicCost);
 
@@ -202,7 +202,7 @@ namespace TowerDefense2 {
                 canBasic ? COL_MONEY : COL_DISABLED);
         }
 
-        // Anti-air
+        // Tourelle Anti-air
         bool canAA = (gs.money >= 200);
 
         {

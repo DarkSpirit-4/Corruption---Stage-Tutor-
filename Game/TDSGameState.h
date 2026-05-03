@@ -23,10 +23,10 @@ namespace TopDown {
         float     reloadTimer = 0.f;
 
         // Feedback
-        float cameraShake = 0.f;   // durée restante du shake
-        float screenFlash = 0.f;   // durée du flash rouge
+        float cameraShake = 0.f;
+        float screenFlash = 0.f;
         int   scoreMultiplier = 1;
-        float multiplierTimer = 0.f;  // durée restante du x2
+        float multiplierTimer = 0.f;
 
         void Reset()
         {

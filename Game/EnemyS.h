@@ -15,7 +15,6 @@ namespace BulletHell {
         int           scoreValue = 100;
         EnemyPattern  pattern = EnemyPattern::Line;
 
-        // Mouvement
         Maths::Vector2f velocity = Maths::Vector2f(0.f, 60.f);
     
 

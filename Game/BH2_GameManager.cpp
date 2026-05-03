@@ -44,6 +44,7 @@ namespace BulletHell2 {
                 obj->SetName("OldSpawner");
                 obj->Destroy();
             }
+
             // Nettoyer les astéroïdes lors du passage en phase BulletHell
             if (newPhase == BH2_GamePhase::BulletHell1 || newPhase == BH2_GamePhase::BulletHell2)
             {

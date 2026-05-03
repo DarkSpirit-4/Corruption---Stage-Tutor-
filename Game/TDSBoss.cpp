@@ -91,7 +91,6 @@ namespace TopDown {
     void TDSBoss::ChooseNewTarget()
     {
         Maths::Vector2f myPos = GetOwner()->GetPosition();
-        // Cible aléatoire autour de la position actuelle
         float offX = (std::rand() % 400) - 200.f;
         float offY = (std::rand() % 400) - 200.f;
         targetPos = Maths::Vector2f(myPos.x + offX, myPos.y + offY);
@@ -192,7 +191,6 @@ namespace TopDown {
         moveTimer += dt;
         shootTimer += dt;
 
-        // Change de cible toutes les 2s
         if (moveTimer > 2.f)
         {
             moveTimer = 0.f;
@@ -200,7 +198,6 @@ namespace TopDown {
         }
         MoveToward(targetPos, dt);
 
-        // Tir spiral toutes les 0.4s
         if (shootTimer >= 0.4f)
         {
             shootTimer = 0.f;
@@ -213,17 +210,15 @@ namespace TopDown {
         moveTimer += dt;
         shootTimer += dt;
 
-        // Plus rapide + change direction plus souvent
         if (moveTimer > 1.2f)
         {
             moveTimer = 0.f;
             Maths::Vector2f playerPos;
             FindPlayer(GetOwner()->GetScene(), playerPos);
-            targetPos = playerPos;  // pourchasse le joueur en phase 2
+            targetPos = playerPos;
         }
         MoveToward(targetPos, dt);
 
-        // Tir spiral + burst
         if (shootTimer >= 0.25f)
         {
             shootTimer = 0.f;
@@ -249,7 +244,6 @@ namespace TopDown {
         if (done || phase == BossPhase::Dead) return;
         Maths::Vector2f pos = GetOwner()->GetPosition();
 
-        // Texture active selon la phase
         Texture* activeTex = (phase == BossPhase::Phase2 && textureMachine)
             ? textureMachine : texture;
 
@@ -262,7 +256,6 @@ namespace TopDown {
             float s = (radius * 2.f) / static_cast<float>(tex.getSize().x);
             sprite.setScale({ s, s });
             sprite.setRotation(sf::degrees(angle - 90.f));
-            // Flash rouge en phase 2
             sprite.setColor(phase == BossPhase::Phase2
                 ? sf::Color(255, 180, 180)
                 : sf::Color::White);
@@ -270,7 +263,6 @@ namespace TopDown {
         }
         else
         {
-            // Fallback cercle
             sf::Color col = (phase == BossPhase::Phase1)
                 ? sf::Color(180, 0, 180) : sf::Color(255, 50, 50);
             sf::CircleShape body(radius);
@@ -282,7 +274,6 @@ namespace TopDown {
             window->draw(body);
         }
 
-        // Anneau clignotant en phase 2
         if (phase == BossPhase::Phase2 && static_cast<int>(shootTimer * 4) % 2 == 0)
         {
             sf::CircleShape ring(radius + 8.f);

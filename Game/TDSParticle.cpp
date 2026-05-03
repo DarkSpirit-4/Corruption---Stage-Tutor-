@@ -61,7 +61,7 @@ namespace TopDown {
         {
             p.pos.x += p.vel.x * dt;
             p.pos.y += p.vel.y * dt;
-            p.vel.x *= 0.92f;   // friction
+            p.vel.x *= 0.92f;
             p.vel.y *= 0.92f;
             p.lifetime -= dt;
         }

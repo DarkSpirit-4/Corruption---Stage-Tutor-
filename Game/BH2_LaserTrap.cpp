@@ -20,14 +20,14 @@ namespace BulletHell2 {
         auto* renderer = owner->GetComponent<RectangleShapeRenderer>();
         if (!renderer) return;
 
-        // Phase avertissement : clignotement rouge
+        // Phase avertissement
         if (timer < warningDuration)
         {
             float sinVal = (std::sin(timer * 20.0f) * 0.5f) + 0.5f;
             int alpha = static_cast<int>(sinVal * 100.0f) + 20;
             renderer->SetColor(sf::Color(255, 0, 0, static_cast<unsigned char>(alpha)));
         }
-        // Phase active : rouge plein
+        // Phase active
         else if (timer < (warningDuration + activeDuration))
         {
             if (!isDangerouslyActive)
@@ -37,7 +37,6 @@ namespace BulletHell2 {
             }
         }
 
-        // Collision uniquement en phase active
         if (isDangerouslyActive)
         {
             auto* sm = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
@@ -72,7 +71,6 @@ namespace BulletHell2 {
             }
         }
 
-        // Destruction automatique après durée totale
         if (timer >= (warningDuration + activeDuration))
         {
             auto* sm = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();

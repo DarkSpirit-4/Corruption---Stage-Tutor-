@@ -14,11 +14,10 @@ namespace Clicker {
 
         long long score = 0;
         int       pointsPerClick = 1;
-        int       autoClickRate = 0;   // points/sec auto
+        int       autoClickRate = 0;
 
-        // Upgrades
-        int  multiplierLevel = 0;  // coût : 50 * (level+1)
-        int  autoClickerLevel = 0;  // coût : 100 * (level+1)
+        int  multiplierLevel = 0;
+        int  autoClickerLevel = 0;
 
         float radius = 80.f;
 
@@ -28,4 +27,4 @@ namespace Clicker {
         float pulseTimer = 0.f;
     };
 
-} // namespace Clicker
+}

@@ -16,7 +16,7 @@ namespace BulletHell {
 
     private:
 
-        sf::Font* fontPtr = nullptr;  // ← pointeur vers font statique
+        sf::Font* fontPtr = nullptr;
         bool      fontLoaded = false;
         void DrawText(sf::RenderWindow* w, const std::string& txt,
             float x, float y, unsigned sz, sf::Color col);

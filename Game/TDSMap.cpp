@@ -8,10 +8,6 @@
 
 namespace TopDown {
 
-    // =======================================================================
-    //  Awake : chargement textures + calcul des spawn points
-    // =======================================================================
-
     void TDSMap::Awake()
     {
         auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
@@ -26,10 +22,6 @@ namespace TopDown {
         m_floorTex = assets->LoadAsset<Texture>("tile_96.png");
         BuildSpawnPoints();
     }
-
-    // =======================================================================
-    //  Rendu
-    // =======================================================================
 
     void TDSMap::Render(sf::RenderWindow* _window)
     {
@@ -64,22 +56,15 @@ namespace TopDown {
         }
     }
 
-    // =======================================================================
-    //  IsWalkable
-    // =======================================================================
-
-    // Remplacer IsWalkable :
     bool TDSMap::IsWalkable(float x, float y) const
     {
         int gx = static_cast<int>(x / TILE_SIZE);
         int gy = static_cast<int>(y / TILE_SIZE);
         if (gx < 0 || gx >= WIDTH || gy < 0 || gy >= HEIGHT) return false;
         int id = m_data[gy][gx];
-        // Murs (1-6) et eau (9) bloquent tout
         return (id == 0 || id == 8);
     }
 
-    // Ajouter IsWater :
     bool TDSMap::IsWater(float x, float y) const
     {
         int gx = static_cast<int>(x / TILE_SIZE);
@@ -88,29 +73,19 @@ namespace TopDown {
         return m_data[gy][gx] == 9;
     }
 
-    // Ajouter IsSolid (mur OU eau) :
     bool TDSMap::IsSolid(float x, float y) const
     {
         int gx = static_cast<int>(x / TILE_SIZE);
         int gy = static_cast<int>(y / TILE_SIZE);
         if (gx < 0 || gx >= WIDTH || gy < 0 || gy >= HEIGHT) return true;
         int id = m_data[gy][gx];
-        return (id != 0 && id != 8); // tout sauf herbe et sol est solide
+        return (id != 0 && id != 8);
     }
-
-    // =======================================================================
-    //  IsInsideRoom
-    //  Utilise un BFS borne : si la zone accessible depuis (worldX,worldY)
-    //  est plus petite que roomSizeThreshold cases, on considere que c'est
-    //  une piece fermee (maison). Sinon c'est un couloir ouvert.
-    // =======================================================================
-
-    // Mettre à jour IsEnclosedArea pour que id 8 compte comme walkable :
     bool TDSMap::IsEnclosedArea(int gx, int gy, int roomSizeThreshold) const
     {
         if (gx < 0 || gx >= WIDTH || gy < 0 || gy >= HEIGHT) return false;
         int id = m_data[gy][gx];
-        if (id != 0 && id != 8) return false;  // mur ou eau -> pas une pièce
+        if (id != 0 && id != 8) return false;
 
         std::queue<std::pair<int, int>> q;
         std::set<std::pair<int, int>>   visited;
@@ -128,7 +103,7 @@ namespace TopDown {
                 int nx = cx + dx[d], ny = cy + dy[d];
                 if (nx < 0 || nx >= WIDTH || ny < 0 || ny >= HEIGHT) continue;
                 int nid = m_data[ny][nx];
-                if (nid != 0 && nid != 8) continue;  // mur ou eau = frontière
+                if (nid != 0 && nid != 8) continue;
                 if (visited.count({ nx, ny })) continue;
                 visited.insert({ nx, ny });
                 q.push({ nx, ny });
@@ -144,13 +119,6 @@ namespace TopDown {
         return IsEnclosedArea(gx, gy, 30);
     }
 
-    // =======================================================================
-    //  BuildPatrolWaypoints
-    //  Pour un point de spawn dans un couloir, on genere 2-4 waypoints
-    //  en cherchant des cases marchables dans les 4 directions cardinales.
-    // =======================================================================
-
-// Mettre à jour BuildPatrolWaypoints pour traiter eau comme un mur :
     std::vector<Maths::Vector2f> TDSMap::BuildPatrolWaypoints(int gx, int gy) const
     {
         std::vector<Maths::Vector2f> points;
@@ -168,7 +136,7 @@ namespace TopDown {
                 nx += dir[0]; ny += dir[1];
                 if (nx < 0 || nx >= WIDTH || ny < 0 || ny >= HEIGHT) break;
                 int nid = m_data[ny][nx];
-                if (nid != 0 && nid != 8) break;  // eau ou mur = stop
+                if (nid != 0 && nid != 8) break;
                 int nnx = nx + dir[0], nny = ny + dir[1];
                 int nnid = (nnx < 0 || nnx >= WIDTH || nny < 0 || nny >= HEIGHT)
                     ? 1 : m_data[nny][nnx];
@@ -186,12 +154,6 @@ namespace TopDown {
         return points;
     }
 
-    // =======================================================================
-    //  BuildSpawnPoints
-    //  Scanne la grille et collecte des cases marchables comme spawn points.
-    //  On sous-echantillonne pour ne pas avoir trop de points.
-    // =======================================================================
-
     void TDSMap::BuildSpawnPoints()
     {
         m_spawnPoints.clear();
@@ -207,7 +169,6 @@ namespace TopDown {
                 sp.position.x = gx * TILE_SIZE + TILE_SIZE / 2.f;
                 sp.position.y = gy * TILE_SIZE + TILE_SIZE / 2.f;
 
-                // id 8 = sol intérieur ? Room, id 0 = herbe ? Corridor
                 if (id == 8)
                 {
                     sp.zone = TDSZoneType::Room;

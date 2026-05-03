@@ -12,7 +12,6 @@ namespace Clicker {
 
     void ClickerComponent::Update(float dt)
     {
-        // Pulse animation
         if (pulseTimer > 0.f)
         {
             pulseTimer -= dt * 4.f;
@@ -41,14 +40,12 @@ namespace Clicker {
         Maths::Vector2f pos = GetOwner()->GetPosition();
         float r = radius * pulseScale;
 
-        // Halo extérieur
         sf::CircleShape halo(r + 15.f);
         halo.setOrigin({ r + 15.f, r + 15.f });
         halo.setPosition({ pos.x, pos.y });
         halo.setFillColor(sf::Color(255, 180, 0, 60));
         window->draw(halo);
 
-        // Corps principal
         sf::CircleShape body(r);
         body.setOrigin({ r, r });
         body.setPosition({ pos.x, pos.y });
@@ -57,7 +54,6 @@ namespace Clicker {
         body.setOutlineThickness(4.f);
         window->draw(body);
 
-        // Reflet
         sf::CircleShape shine(r * 0.3f);
         shine.setOrigin({ r * 0.3f, r * 0.3f });
         shine.setPosition({ pos.x - r * 0.25f, pos.y - r * 0.25f });
@@ -65,4 +61,4 @@ namespace Clicker {
         window->draw(shine);
     }
 
-} // namespace Clicker
+}

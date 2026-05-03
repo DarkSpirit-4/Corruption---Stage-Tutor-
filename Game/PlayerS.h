@@ -23,7 +23,7 @@ namespace BulletHell {
 
     private:
         float fireTimer = 0.f;
-        float hitCooldown = 0.f;   // invincibilité brève après un hit
+        float hitCooldown = 0.f;
 
         void HandleMovement(float dt);
         void HandleShooting(float dt);

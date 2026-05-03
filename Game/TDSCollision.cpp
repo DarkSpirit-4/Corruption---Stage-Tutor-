@@ -20,10 +20,9 @@ namespace TopDown {
         return std::sqrt(dx * dx + dy * dy);
     }
 
-    // Chance de drop à la mort d'un ennemi
     static void TrySpawnDrop(Scene* scene, Maths::Vector2f pos, bool isBoss = false)
     {
-        if (isBoss) return; // le boss gère ses propres drops
+        if (isBoss) return;
 
         int roll = std::rand() % 100;
         DropType dt;
@@ -52,7 +51,6 @@ namespace TopDown {
         Scene* scene = GetOwner()->GetScene();
         const auto& gos = scene->GetGameObjects();
 
-        // Trouve joueur et système de particules
         TDSPlayer* player = nullptr;
         Maths::Vector2f     playerPos = {};
         float               playerRad = 18.f;
@@ -70,7 +68,6 @@ namespace TopDown {
                 particles = go->GetComponent<TDSParticleSystem>();
         }
 
-        // Balles vs ennemis / boss / joueur
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;
@@ -129,7 +126,7 @@ namespace TopDown {
             }
         }
 
-        // Chaser vs joueur (contact direct)
+        // Chaser vs joueur
         for (const auto& go : gos)
         {
             if (go->IsMarkedForDeletion()) continue;

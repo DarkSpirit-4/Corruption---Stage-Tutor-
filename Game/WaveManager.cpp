@@ -51,7 +51,6 @@ namespace TowerDefence {
         }
         else if (currentWave >= maxWaves)
         {
-            // Toutes les vagues spawned — attend que tous les ennemis soient morts
             allWavesDone = true;
         }
         else
@@ -63,7 +62,6 @@ namespace TowerDefence {
 
     void WaveManager::Present()
     {
-        // Vérifie la victoire : toutes vagues terminées + aucun ennemi vivant
         if (allWavesDone && !GameState::Get().gameOver && !GameState::Get().victory)
         {
             Scene* scene = GetOwner()->GetScene();

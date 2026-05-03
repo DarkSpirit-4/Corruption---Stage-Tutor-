@@ -6,11 +6,11 @@
 class MenuLabelComponent : public Component
 {
 public:
-    std::string  line1;          // nom du jeu
-    std::string  line2;          // "made by ..."
+    std::string  line1;
+    std::string  line2;
     sf::Color    color1 = sf::Color::White;
     sf::Color    color2 = sf::Color(200, 200, 200);
-    sf::Vector2f size = sf::Vector2f(220.f, 70.f);  // taille du bouton parent
+    sf::Vector2f size = sf::Vector2f(220.f, 70.f);
 
     void Start()  override;
     void Render(sf::RenderWindow* window) override;

@@ -17,7 +17,7 @@ namespace TopDown {
         float    radius = 20.f;
 
         Texture* texture = nullptr;
-        Texture* bulletTex = nullptr;   // ← cannonBall.png
+        Texture* bulletTex = nullptr;
         TDSMap* mapRef = nullptr;
 
         void TakeHit(float dmg);

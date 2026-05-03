@@ -11,7 +11,7 @@ namespace BulletHell {
         Maths::Vector2f direction = Maths::Vector2f(0.f, -1.f);
 
         float           speed = 600.f;
-        bool            isEnemy = false;   // true = balle ennemie
+        bool            isEnemy = false;
         float           radius = 5.f;
 
         void Update(float dt) override;

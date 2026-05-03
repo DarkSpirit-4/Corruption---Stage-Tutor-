@@ -23,7 +23,6 @@ namespace Clicker {
         }
         if (loaded) { fontPtr = &sharedFont; fontLoaded = true; }
 
-        // Trouve le ClickerComponent dans la scène
         Scene* scene = GetOwner()->GetScene();
         for (const auto& go : scene->GetGameObjects())
         {
@@ -31,7 +30,7 @@ namespace Clicker {
             if (clicker) break;
         }
 
-        // Définit les boutons d'upgrade (côté droit)
+        // Définit les boutons d'upgrade
         upgrades[0] = { sf::Vector2f(720.f, 120.f), sf::Vector2f(240.f, 70.f), "x2 Points",    50,  0 };
         upgrades[1] = { sf::Vector2f(720.f, 220.f), sf::Vector2f(240.f, 70.f), "Auto-Clicker", 100, 1 };
     }
@@ -102,7 +101,7 @@ namespace Clicker {
     {
         if (!fontLoaded || !clicker) return;
 
-        // Fond gauche (stats)
+        // Fond gauche
         sf::RectangleShape statBg(sf::Vector2f(700.f, 80.f));
         statBg.setFillColor(sf::Color(0, 0, 0, 140));
         statBg.setPosition({ 0.f, 0.f });
@@ -123,7 +122,6 @@ namespace Clicker {
         for (const auto& btn : upgrades)
             DrawButton(window, btn, clicker->score >= btn.cost);
 
-        // Instructions
         DrawText(window, "Cliquez sur le cercle !", 340.f, 530.f, 18, sf::Color(180, 180, 180));
     }
 }

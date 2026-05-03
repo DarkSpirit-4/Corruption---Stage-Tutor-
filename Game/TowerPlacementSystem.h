@@ -17,7 +17,7 @@ namespace TowerDefence {
         void Update(float dt) override;
         void Present()        override;
 
-        int towerCost = 50;   // ← coût d'une tour
+        int towerCost = 50;
 
     private:
         bool CanPlace(int gx, int gy) const;

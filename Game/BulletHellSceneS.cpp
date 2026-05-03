@@ -11,20 +11,16 @@ namespace BulletHell {
     {
         BHGameState::Get().Reset();
 
-        // Joueur
         GameObject* playerObj = CreateGameObject("Player");
         playerObj->SetPosition(Maths::Vector2f(500.f, 500.f));  
         playerObj->CreateComponent<PlayerS>();
 
-        // WaveManager
         GameObject* waveObj = CreateGameObject("WaveManager");
         waveObj->CreateComponent<BHWaveManager>();
 
-        // Système de collision
         GameObject* collObj = CreateGameObject("CollisionSystem");
         collObj->CreateComponent<BHCollisionSystem>();
 
-        // HUD
         GameObject* hudObj = CreateGameObject("HUD");
         hudObj->CreateComponent<BHHUD>();
     }

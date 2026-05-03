@@ -30,8 +30,7 @@ namespace TopDown {
         TDSMap* mapRef = nullptr;
         Texture* bulletTex = nullptr;
 
-        // Spawn context
-        bool spawnedInHouse = false;  // true = idle au spawn, false = patrouille
+        bool spawnedInHouse = false;
 
         bool IsDead()    const { return dead; }
         EnemyState GetState() const { return state; }
@@ -43,11 +42,9 @@ namespace TopDown {
         void Present() override;
 
     private:
-        // --- State Machine ---
         EnemyState state = EnemyState::Idle;
         float      stateTimer = 0.f;
 
-        // Transitions
         void UpdateIdle(float dt);
         void UpdatePatrol(float dt);
         void UpdateChase(float dt);
@@ -57,33 +54,27 @@ namespace TopDown {
         void SetState(EnemyState newState);
         bool CanSeePlayer(Maths::Vector2f playerPos) const;
 
-        // --- Patrol ---
         std::vector<Maths::Vector2f> patrolPoints;
         int   patrolIdx = 0;
         bool  patrolForward = true;
         void  BuildPatrolPoints();
         void  MoveToward(Maths::Vector2f target, float dt);
 
-        // --- LostPlayer ---
         Maths::Vector2f lastKnownPlayerPos = Maths::Vector2f(0.f, 0.f);
         float           lostTimer = 0.f;
 
-        // --- Tir ---
         float shootTimer = 0.f;
         float shootRate = 0.8f;
 
         void  ShootAtPlayer(Maths::Vector2f playerPos);
-        void  ShootInDirection(Maths::Vector2f dir);  // pour le Patrol shooter
+        void  ShootInDirection(Maths::Vector2f dir);
 
-        // --- Mouvement avec collision ---
         void MoveWithCollision(Maths::Vector2f delta, float dt);
 
-        // --- Rendu ---
         float angle = 0.f;
         bool  dead = false;
         bool  done = false;
 
-        // Flash rouge quand touché
         float hitFlash = 0.f;
     };
 }

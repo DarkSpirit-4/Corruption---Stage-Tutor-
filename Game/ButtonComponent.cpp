@@ -6,7 +6,6 @@
 #include "Modules/InputModule.h"
 #include "Core/GameObject.h"
 
-// Scènes
 #include "TowerDefenseScene.h"
 #include "TowerDefense2Scene.h"
 #include "BulletHellSceneS.h"

@@ -15,12 +15,10 @@
 
 namespace TopDown {
 
-    // ─── Points de spawn ────────────────────────────────────────────────────
-
     static Maths::Vector2f RandSpawnFromMap(const TDSMap* map, TDSZoneType zone)
     {
         const auto& points = map->GetSpawnPoints();
-        // Filtre par type de zone
+
         std::vector<const TDSSpawnPoint*> filtered;
         for (const auto& sp : points)
             if (sp.zone == zone)
@@ -28,15 +26,12 @@ namespace TopDown {
 
         if (filtered.empty())
         {
-            // Fallback : n'importe quel point walkable
             if (!points.empty())
                 return points[std::rand() % points.size()].position;
             return { 200.f, 200.f };
         }
         return filtered[std::rand() % filtered.size()]->position;
     }
-
-    // ─── BuildWaves ─────────────────────────────────────────────────────────
 
     void TDSWaveManager::BuildWaves()
     {
@@ -118,7 +113,7 @@ namespace TopDown {
             if (mapRef) break;
         }
 
-        BuildWaves();  // mapRef est dispo ici
+        BuildWaves();
         TDSGameState::Get().wave = 1;
 
         auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
@@ -130,8 +125,6 @@ namespace TopDown {
         texBossMachine = assets->LoadAsset<Texture>("robot1_machine.png");
         texBullet = assets->LoadAsset<Texture>("cannonBall.png");
     }
-
-    // ─── AllEnemiesAndBossDead ───────────────────────────────────────────────
 
     bool TDSWaveManager::AllEnemiesAndBossDead() const
     {
@@ -146,8 +139,6 @@ namespace TopDown {
         }
         return true;
     }
-
-    // ─── Update ─────────────────────────────────────────────────────────────
 
     void TDSWaveManager::Update(float dt)
     {
@@ -193,11 +184,8 @@ namespace TopDown {
         }
         else
         {
-            // Tous les ennemis normaux spawnés
-            // Vague 3 (index 2) → spawn le boss après que la moitié est morte
             if (currentWave == 2 && !bossSpawned)
             {
-                // Compte les ennemis encore vivants
                 int alive = 0;
                 Scene* scene = GetOwner()->GetScene();
                 for (const auto& go : scene->GetGameObjects())
@@ -206,7 +194,6 @@ namespace TopDown {
                     auto* e = go->GetComponent<TDSEnemy>();
                     if (e && !e->IsDead()) alive++;
                 }
-                // Spawn le boss quand il reste moins de 10 ennemis
                 if (alive <= 10)
                 {
                     bossSpawned = true;
@@ -285,17 +272,16 @@ namespace TopDown {
                 e->bulletTex = tbullet;
                 e->spawnedInHouse = sp.inHouse;
 
-                // Assign textures selon le type
                 if (sp.type == TDSEnemyType::Chaser || sp.type == TDSEnemyType::Tank)
                 {
-                    e->texture = ts;    // manRed_stand   → Idle/Patrol
-                    e->textureHold = th;    // manRed_hold    → Chase/Attack
+                    e->texture = ts;
+                    e->textureHold = th;
                     e->radius = (sp.type == TDSEnemyType::Tank) ? 28.f : 20.f;
                 }
-                else  // Shooter / Patrol
+                else
                 {
-                    e->texture = tsol;   // soldier1_stand → Idle
-                    e->textureHold = tsolg;  // soldier1_gun   → Chase/Attack
+                    e->texture = tsol;
+                    e->textureHold = tsolg;
                     e->radius = 20.f;
                 }
 

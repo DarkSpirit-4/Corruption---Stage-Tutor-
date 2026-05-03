@@ -20,15 +20,12 @@ namespace BulletHell2 {
     public:
         BulletHell2Scene() : Scene("BulletHell2")
         {
-            // GameManager
             GameObject* manager = CreateGameObject("GameManager");
             manager->CreateComponent<BH2_GameManager>();
 
-            // Spawner initial
             GameObject* spawner = CreateGameObject("Spawner");
             spawner->CreateComponent<BH2_AsteroidSpawner>();
 
-            // Joueur
             GameObject* player = CreateGameObject("Player");
             player->SetPosition(Maths::Vector2f(400.f, 600.f));
             player->SetScale(Maths::Vector2f(0.7f, 0.7f));

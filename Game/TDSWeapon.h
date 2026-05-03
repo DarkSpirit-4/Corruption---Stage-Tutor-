@@ -16,8 +16,8 @@ namespace TopDown {
         float       reloadTime = 1.5f;
         float       bulletSpeed = 800.f;
         float       damage = 1.f;
-        int         pellets = 1;     // nombre de balles par tir (shotgun)
-        float       spread = 0.f;   // degrés d'écart entre les balles
+        int         pellets = 1;
+        float       spread = 0.f;
 
         bool IsEmpty()    const { return currentAmmo <= 0; }
         bool NeedsReload()const { return currentAmmo <= 0; }

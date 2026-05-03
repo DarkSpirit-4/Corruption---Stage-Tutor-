@@ -150,7 +150,6 @@ namespace Match3 {
                         }
                         else
                         {
-                            // Déselectionner la gemme précédente
                             auto* gc = m_firstSelected->GetComponent<GemComponent>();
                             if (gc) gc->isSelected = false;
                             m_firstSelected->SetScale(Maths::Vector2f(m_cellSize, m_cellSize));
@@ -163,7 +162,6 @@ namespace Match3 {
                         return;
                     }
                 }
-            // Clic hors grille = déselectionner
             if (m_firstSelected)
             {
 

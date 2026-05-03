@@ -16,7 +16,6 @@ namespace Match3 {
         return std::pow(2.f, -10.f * t) * std::sin((t * 10.f - 0.75f) * c4) + 1.f;
     }
 
-    // Shrink Destruction
     static float EaseInBack(float t)
     {
         float c1 = 1.70158f;

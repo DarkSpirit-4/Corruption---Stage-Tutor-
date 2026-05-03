@@ -32,7 +32,6 @@ namespace TopDown {
         case DropType::MachineGun:      col = sf::Color(100, 100, 220); break;
         }
 
-        // Clignotement dans les 2 dernières secondes
         if (lifetime - timer < 2.f && static_cast<int>(timer * 6) % 2 == 0)
             return;
 

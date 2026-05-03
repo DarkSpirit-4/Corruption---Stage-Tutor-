@@ -8,7 +8,6 @@ namespace TowerDefence {
     void BaseTowerComponent::TakeDamage(int amount)
     {
         hp -= amount;
-        // Synchronise avec le GameState pour que le HUD l'affiche
 
         GameState::Get().playerHP = hp;
         if (hp <= 0)
@@ -23,7 +22,6 @@ namespace TowerDefence {
         Maths::Vector2f pos = GetOwner()->GetPosition();
         float           size = cellSize * 0.9f;
 
-        // Carré principal (orange)
         sf::RectangleShape body(sf::Vector2f(size, size));
         body.setFillColor(color);
         body.setOutlineColor(sf::Color::White);

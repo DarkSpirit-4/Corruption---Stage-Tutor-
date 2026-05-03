@@ -11,7 +11,7 @@ namespace TopDown {
     {
     public:
         DropType dropType = DropType::Health;
-        float    lifetime = 8.f;   // disparaît après 8s
+        float    lifetime = 8.f;
 
         void Update(float dt) override;
         void Render(sf::RenderWindow* window) override;
@@ -22,7 +22,7 @@ namespace TopDown {
 
     private:
         float timer = 0.f;
-        float bobTimer = 0.f;   // animation flottement
+        float bobTimer = 0.f;
     };
 
 }

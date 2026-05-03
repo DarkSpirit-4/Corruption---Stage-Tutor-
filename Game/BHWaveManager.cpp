@@ -8,7 +8,7 @@ namespace BulletHell {
 
     void BHWaveManager::BuildWaves()
     {
-        // Vague 1 — ennemis en ligne
+        // Vague 1
         WaveData w1;
         for (int i = 0; i < 5; i++)
             w1.enemies.push_back({
@@ -19,7 +19,7 @@ namespace BulletHell {
                 });
         waves.push_back(w1);
 
-        // Vague 2 — spirale + ligne
+        // Vague 2
         WaveData w2;
         w2.enemies.push_back({
             Maths::Vector2f(500.f, -40.f),
@@ -36,7 +36,7 @@ namespace BulletHell {
                 });
         waves.push_back(w2);
 
-        // Vague 3 — burst + spirale
+        // Vague 3
         WaveData w3;
         for (int i = 0; i < 3; i++)
             w3.enemies.push_back({
@@ -115,7 +115,6 @@ namespace BulletHell {
         }
         else if (spawnIndex >= static_cast<int>(wave.enemies.size()))
         {
-            // Tous spawnés, on attend qu'ils meurent
             if (currentWave < static_cast<int>(waves.size()) - 1)
                 waitingNext = true;
             else if (AllEnemiesDead())

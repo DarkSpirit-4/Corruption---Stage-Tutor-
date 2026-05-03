@@ -41,7 +41,7 @@ namespace BulletHell {
         bool  waitingNext = false;
         bool  done = false;
 
-        int   pendingSpawn = -1;  // index dans waves[currentWave] à spawner
+        int   pendingSpawn = -1;
     };
 
 }

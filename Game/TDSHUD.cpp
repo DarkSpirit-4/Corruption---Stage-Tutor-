@@ -52,15 +52,13 @@ namespace TopDown {
 
         auto& gs = TDSGameState::Get();
 
-        // Récupère la vue caméra pour dessiner le HUD en espace écran
         sf::View hudView(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 650.f }));
         sf::View prevView = window->getView();
         window->setView(hudView);
 
-        // ── Flash rouge quand le joueur est touché ──────────────────────────
         if (gs.screenFlash > 0.f)
         {
-            gs.screenFlash -= 0.016f;  // approximation (pas de dt ici)
+            gs.screenFlash -= 0.016f;
             uint8_t alpha = static_cast<uint8_t>(
                 std::min(1.f, gs.screenFlash / 0.4f) * 120.f);
             sf::RectangleShape flash({ 1000.f, 650.f });
@@ -68,7 +66,6 @@ namespace TopDown {
             window->draw(flash);
         }
 
-        // ── Bandeau haut ────────────────────────────────────────────────────
         sf::RectangleShape bar({ 1000.f, 55.f });
         bar.setFillColor(sf::Color(0, 0, 0, 170));
         window->draw(bar);
@@ -84,7 +81,7 @@ namespace TopDown {
         DrawText(window, "Vague " + std::to_string(gs.wave) + "/3",
             430.f, 6.f, 22, sf::Color(255, 215, 0));
 
-        // Vies (cercles rouges)
+        // Vies
         for (int i = 0; i < gs.lives; i++)
         {
             sf::CircleShape h(9.f);
@@ -93,7 +90,7 @@ namespace TopDown {
             window->draw(h);
         }
 
-        // ── Barre HP ────────────────────────────────────────────────────────
+        //  Barre HP
         Scene* scene = GetOwner()->GetScene();
         TDSPlayer* player = nullptr;
         for (const auto& go : scene->GetGameObjects())
@@ -115,7 +112,7 @@ namespace TopDown {
             DrawText(window, "HP", 175.f, 30.f, 14, sf::Color(180, 255, 180));
         }
 
-        // ── Arme et munitions (bas gauche) ──────────────────────────────────
+        // Arme et munitions
         {
             sf::RectangleShape weaponBar({ 280.f, 50.f });
             weaponBar.setPosition({ 0.f, 600.f });
@@ -160,12 +157,12 @@ namespace TopDown {
             }
         }
 
-        // ── Contrôles (bas centre) 
+        // Contrôles
         DrawText(window,
             "ZQSD/Fleches: deplacer  |  Souris: viser  |  Clic/Espace: tirer  |  R: recharger",
             290.f, 635.f, 12, sf::Color(120, 120, 120));
 
-        // ── Game Over 
+        // Game Over 
         if (gs.gameOver)
         {
             sf::RectangleShape overlay({ 1000.f, 650.f });
@@ -181,7 +178,7 @@ namespace TopDown {
                 ->GetModule<SceneModule>()->SetScene<MenuScene>();
         }
 
-        // ── Victoire 
+        // Victoire 
         if (gs.victory)
         {
             sf::RectangleShape overlay({ 1000.f, 650.f });

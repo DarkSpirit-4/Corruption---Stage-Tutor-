@@ -8,7 +8,6 @@ int main(const int _argc, const char** _argv)
     Engine* const engine = Engine::GetInstance();
     engine->Init(_argc, _argv);
 
-    // Flush global — appelé APRÈS Scene::Present(), hors itération
     engine->GetModuleManager()
         ->GetModule<SceneModule>()
         ->onPresent = []() {

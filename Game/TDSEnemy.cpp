@@ -13,8 +13,6 @@ static constexpr float PI = 3.14159265f;
 
 namespace TopDown {
 
-    // ─── Utilitaires ────────────────────────────────────────────────────────
-
     static float Dist(Maths::Vector2f a, Maths::Vector2f b)
     {
         float dx = a.x - b.x, dy = a.y - b.y;
@@ -39,11 +37,8 @@ namespace TopDown {
         return nullptr;
     }
 
-    // ─── Initialisation ─────────────────────────────────────────────────────
-
     void TDSEnemy::Start()
     {
-        // État initial selon le contexte de spawn
         if (spawnedInHouse)
             SetState(EnemyState::Idle);
         else
@@ -56,13 +51,11 @@ namespace TopDown {
     {
         Maths::Vector2f origin = GetOwner()->GetPosition();
 
-        // Points de patrouille : cherche des cases walkable autour du spawn
         patrolPoints.clear();
         patrolPoints.push_back(origin);
 
         if (!mapRef) return;
 
-        // Génère 3 points de patrouille dans un rayon walkable
         float offsets[4][2] = { {150.f,0},{0,150.f},{-150.f,0},{0,-150.f} };
         for (auto& off : offsets)
         {
@@ -72,7 +65,7 @@ namespace TopDown {
         }
     }
 
-    // ─── State Machine ───────────────────────────────────────────────────────
+    // State Machine
 
     void TDSEnemy::SetState(EnemyState newState)
     {
@@ -89,7 +82,6 @@ namespace TopDown {
         float dist = Dist(myPos, playerPos);
         if (dist > detectionRange) return false;
 
-        // Raycast simplifié : vérifie 10 points sur la ligne de vue
         if (!mapRef) return true;
         for (int i = 1; i <= 10; i++)
         {
@@ -118,7 +110,6 @@ namespace TopDown {
             SetState(EnemyState::Chase);
         }
 
-        // Après 5s d'idle → commence à patrouiller
         if (stateTimer > 5.f)
             SetState(EnemyState::Patrol);
     }
@@ -144,13 +135,11 @@ namespace TopDown {
 
         MoveToward(target, dt);
 
-        // Arrivé au waypoint
         if (Dist(myPos, target) < 15.f)
         {
             patrolIdx = (patrolIdx + 1) % static_cast<int>(patrolPoints.size());
         }
 
-        // Patrol Shooter : tire dans sa direction de marche
         if (type == TDSEnemyType::Patrol)
         {
             shootTimer += dt;
@@ -172,7 +161,6 @@ namespace TopDown {
 
         if (!CanSeePlayer(playerPos))
         {
-            // A perdu le joueur de vue
             lostTimer = 0.f;
             SetState(EnemyState::LostPlayer);
             return;
@@ -206,25 +194,21 @@ namespace TopDown {
             return;
         }
 
-        // Trop loin → rechasse
         if (dist > attackRange * 1.3f)
         {
             SetState(EnemyState::Chase);
             return;
         }
 
-        // Mise à jour angle
         Maths::Vector2f myPos = GetOwner()->GetPosition();
         angle = std::atan2(playerPos.y - myPos.y, playerPos.x - myPos.x) * 180.f / PI;
 
-        // Chaser : se jette dessus (déjà géré par collision dans TDSCollision)
         if (type == TDSEnemyType::Chaser)
         {
             MoveToward(playerPos, dt);
         }
         else
         {
-            // Shooter / Tank / Patrol : reste en place et tire
             shootTimer += dt;
             if (shootTimer >= shootRate)
             {
@@ -238,14 +222,12 @@ namespace TopDown {
     {
         lostTimer += dt;
 
-        // Va à la dernière position connue du joueur
         Maths::Vector2f myPos = GetOwner()->GetPosition();
         float dist = Dist(myPos, lastKnownPlayerPos);
 
         if (dist > 20.f)
             MoveToward(lastKnownPlayerPos, dt);
 
-        // Vérifie si le joueur est à nouveau visible
         Maths::Vector2f playerPos;
         Scene* scene = GetOwner()->GetScene();
         TDSPlayer* player = FindPlayer(scene, playerPos);
@@ -256,12 +238,11 @@ namespace TopDown {
             return;
         }
 
-        // Après 4s sans retrouver le joueur → retour patrouille
         if (lostTimer > 4.f)
             SetState(EnemyState::Patrol);
     }
 
-    // ─── Mouvement avec collision mur ────────────────────────────────────────
+    // Mouvement avec collision mur
 
     void TDSEnemy::MoveToward(Maths::Vector2f target, float dt)
     {
@@ -289,7 +270,6 @@ namespace TopDown {
             next.x += delta.x;
         else
         {
-            // Glissement : essaie un léger décalage vertical
             if (mapRef->IsWalkable(checkX, pos.y - radius * 0.5f) ||
                 mapRef->IsWalkable(checkX, pos.y + radius * 0.5f))
                 next.x += delta.x * 0.5f;
@@ -309,7 +289,7 @@ namespace TopDown {
         GetOwner()->SetPosition(next);
     }
 
-    // ─── Tir ─────────────────────────────────────────────────────────────────
+    // Tir
 
     void TDSEnemy::ShootAtPlayer(Maths::Vector2f playerPos)
     {
@@ -365,8 +345,6 @@ namespace TopDown {
             });
     }
 
-    // ─── Update principal ────────────────────────────────────────────────────
-
     void TDSEnemy::TakeDamage(float dmg)
     {
         if (dead) return;
@@ -405,14 +383,12 @@ namespace TopDown {
             activeTex = textureHold;
 
 
-        // Couleur selon type
         sf::Color baseColor =
             type == TDSEnemyType::Chaser ? sf::Color(220, 60, 60) :
             type == TDSEnemyType::Shooter ? sf::Color(220, 140, 40) :
             type == TDSEnemyType::Tank ? sf::Color(160, 40, 200) :
-            sf::Color(40, 160, 200);  // Patrol
+            sf::Color(40, 160, 200);
 
-        // Flash rouge si touché
         if (hitFlash > 0.f)
             baseColor = sf::Color(255, 255, 255);
 
@@ -438,7 +414,6 @@ namespace TopDown {
             body.setOutlineThickness(2.f);
             window->draw(body);
 
-            // Indicateur d'état (petit cercle)
             sf::Color stateColor =
                 state == EnemyState::Idle ? sf::Color(100, 100, 100) :
                 state == EnemyState::Patrol ? sf::Color(80, 200, 80) :

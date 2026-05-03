@@ -16,7 +16,6 @@ namespace TowerDefense2 {
 
         bool gameOver = false;
 
-        // ?? VICTOIRE
         bool victory = false;
 
         int  currentWave = 1;

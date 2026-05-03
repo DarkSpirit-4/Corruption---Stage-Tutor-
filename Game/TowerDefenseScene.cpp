@@ -6,18 +6,12 @@
 
 namespace TowerDefence {
 
-   /* static const char* s_texNames[5] = {
-    "panda.png", "parrot.png",  "penguin.png",
-    "pig.png",   "snake.png"
-    };*/
-
 
     TowerDefenseScene::TowerDefenseScene()
         : Scene("TowerDefenseScene")
     {
         GameState::Get().Reset();
 
-        // Grille visuelle
         GameObject* gridObj = CreateGameObject("Grid");
         auto* gridRenderer = gridObj->CreateComponent<GridRenderer>();
         gridRenderer->width = GRID_WIDTH;
@@ -26,7 +20,6 @@ namespace TowerDefence {
 
         InitGrid();
 
-        // Chemin complexe en zigzag — reste dans 20x13, arrive en {10,6} (centre)
         enemyPath = {
             // Entrée par le bord gauche, ligne 1
             {0,1},{1,1},{2,1},{3,1},{4,1},{5,1},
@@ -49,7 +42,6 @@ namespace TowerDefence {
 
         gridRenderer->path = enemyPath;
 
-        // Marque les cellules du chemin comme non-placables
         for (const auto& cell : enemyPath)
             (*&grid)[cell.y][cell.x] = CellType::Path;
 
@@ -69,20 +61,18 @@ namespace TowerDefence {
         auto* hud = hudObj->CreateComponent<HUDComponent>();
         hud->towerCost = placement->towerCost;
 
-        // BaseTower — case centrale {10,6}, carrée VERTE
+        // BaseTower
         GameObject* baseObj = CreateGameObject("BaseTower");
         auto* base = baseObj->CreateComponent<BaseTowerComponent>();
         base->cellSize = CELL_SIZE;
         base->hp = 30;
         base->maxHp = 30;
-        base->color = sf::Color(50, 200, 50);  // vert vif
+        base->color = sf::Color(50, 200, 50);
         GameState::Get().playerHP = base->hp;
-        // Centre de la cellule {10,6}
         baseObj->SetPosition(Maths::Vector2f(
             10 * CELL_SIZE + CELL_SIZE * 0.5f,
             6 * CELL_SIZE + CELL_SIZE * 0.5f
         ));
-        // Marque la cellule comme non-placable
         grid[6][10] = CellType::Tower;
     }
 

@@ -15,7 +15,7 @@ namespace BulletHell2 {
         {
             Maths::Vector2<float> position = GetOwner()->GetPosition();
 
-            // MOUVEMENT ZQSD
+            // Déplacement
             if (InputModule::GetKey(sf::Keyboard::Key::D))
                 position.x += speed * _delta_time;
             if (InputModule::GetKey(sf::Keyboard::Key::Q))
@@ -25,7 +25,7 @@ namespace BulletHell2 {
             if (InputModule::GetKey(sf::Keyboard::Key::S))
                 position.y += speed * _delta_time;
 
-            // LIMITES ECRAN
+			// Limites de l'écran
             const float screenWidth = 800.f;
             const float screenHeight = 800.f;
             float halfW = 0.f;

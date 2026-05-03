@@ -170,7 +170,7 @@ namespace Match3 {
                 lx + 20.f, 300.f, 22, sf::Color(255, 255, 100, alpha));
         }
 
-        // Game Over overlay
+        // Game Over
         if (gs.gameOver)
         {
             sf::RectangleShape overlay(sf::Vector2f(1000.f, winH));

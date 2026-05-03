@@ -22,7 +22,6 @@ namespace TopDown {
             done = true;
         }
 
-        // Dans Update(), remplacer le bloc collision mur :
         if (!done && mapRef)
         {
             if (!mapRef->IsWalkable(pos.x, pos.y) && !mapRef->IsWater(pos.x, pos.y))
@@ -41,19 +40,15 @@ namespace TopDown {
             sf::Sprite sprite(tex);
             sprite.setOrigin({ tex.getSize().x / 2.f, tex.getSize().y / 2.f });
             sprite.setPosition({ pos.x, pos.y });
-            // Scale pour que la balle fasse ~radius*2 px
             float s = (radius * 2.f) / static_cast<float>(tex.getSize().x);
             sprite.setScale({ s, s });
-            // Rotation dans la direction du mouvement
             float angle = std::atan2(direction.y, direction.x) * 180.f / 3.14159f;
             sprite.setRotation(sf::degrees(angle));
-            // Teinte selon l'origine : rouge ennemi, blanc joueur
             sprite.setColor(isEnemy ? sf::Color(255, 120, 120) : sf::Color::White);
             window->draw(sprite);
         }
         else
         {
-            // Fallback cercle
             sf::CircleShape c(radius);
             c.setOrigin({ radius, radius });
             c.setPosition({ pos.x, pos.y });

@@ -40,7 +40,7 @@ namespace TopDown {
         auto* player = pObj->CreateComponent<TDSPlayer>();
         player->mapRef = mapComp;
         player->texture = pTex;
-        player->bulletTex = bTex;   // ← sprite balle
+        player->bulletTex = bTex;
         pObj->SetPosition(Maths::Vector2f(850.f, 1050.f));
 
         // Systèmes

@@ -33,7 +33,6 @@ namespace Clicker2 {
         UpgradeUI m_autoCoinBtn;
         UpgradeUI m_autoMultiplierBtn;
 
-        // Boutons gemmes
         UpgradeUI m_gemLuckBtn;
         UpgradeUI m_gemClickBtn;
         UpgradeUI m_gemAutoBtn;

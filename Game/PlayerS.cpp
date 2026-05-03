@@ -86,7 +86,7 @@ namespace BulletHell {
     {
         Maths::Vector2f pos = GetOwner()->GetPosition();
 
-        // Clignotement si invincible
+		// Clignotement d'invincibilité
         if (hitCooldown > 0.f && static_cast<int>(hitCooldown * 10) % 2 == 0)
             return;
 
@@ -99,7 +99,7 @@ namespace BulletHell {
         body.setOutlineThickness(2.f);
         window->draw(body);
 
-        // Hitbox visible (petit point central)
+        // Hitbox visible
         sf::CircleShape dot(3.f);
         dot.setOrigin({ 3.f, 3.f });
         dot.setPosition({ pos.x, pos.y });
