@@ -119,6 +119,7 @@
     <ClCompile Include="Clicker2HUD.cpp" />
     <ClCompile Include="Clicker2Scene.cpp" />
     <ClCompile Include="ClickerComponent.cpp" />
+    <ClCompile Include="ClickerGameState.cpp" />
     <ClCompile Include="ClickerHUD.cpp" />
     <ClCompile Include="ClickerScene.cpp" />
     <ClCompile Include="Clicker2Logic.cpp" />
@@ -195,6 +196,7 @@
     <ClInclude Include="Clicker2Logic.h" />
     <ClInclude Include="Clicker2Scene.h" />
     <ClInclude Include="ClickerComponent.h" />
+    <ClInclude Include="ClickerGameState.h" />
     <ClInclude Include="ClickerHUD.h" />
     <ClInclude Include="ClickerScene.h" />
     <ClInclude Include="EnemyComponent.h" />

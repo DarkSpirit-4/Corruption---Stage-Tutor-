@@ -1,19 +1,17 @@
 #include "AutoClickerComponent.h"
+#include "ClickerGameState.h"
 
 namespace Clicker {
-
     void AutoClickerComponent::Update(float dt)
     {
-        if (!clickerRef) return;
-        if (clickerRef->autoClickRate <= 0) return;
-
+        auto& gs = ClickerGameState::Get();
+        if (gs.perSecond <= 0.f) return;
         timer += dt;
-        float interval = 1.f / static_cast<float>(clickerRef->autoClickRate);
-        if (timer >= interval)
+        if (timer >= 1.f)
         {
-            timer = 0.f;
-            clickerRef->AddScore(clickerRef->pointsPerClick);
+            timer -= 1.f;
+            gs.score += static_cast<long long>(gs.perSecond);
+            gs.totalEarned += static_cast<long long>(gs.perSecond);
         }
     }
-
 }

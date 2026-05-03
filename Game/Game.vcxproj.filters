@@ -72,6 +72,7 @@
     <ClCompile Include="TurretT.cpp" />
     <ClCompile Include="WaveManager.cpp" />
     <ClCompile Include="MenuLabelComponent.cpp" />
+    <ClCompile Include="ClickerGameState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AutoClickerComponent.h" />
@@ -149,5 +150,6 @@
     <ClInclude Include="TurretT.h" />
     <ClInclude Include="WaveManager.h" />
     <ClInclude Include="MenuLabelComponent.h" />
+    <ClInclude Include="ClickerGameState.h" />
   </ItemGroup>
 </Project>

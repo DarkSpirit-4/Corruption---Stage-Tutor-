@@ -1,22 +1,29 @@
 #include "ClickerScene.h"
 #include "ClickerComponent.h"
 #include "ClickerHUD.h"
-#include "AutoClickerComponent.h"
 #include "Core/GameObject.h"
+#include "Engine.h"
+#include "ModuleManager.h"
+#include "Modules/AssetsModule.h"
+#include "Assets/Texture.h"
 
 namespace Clicker {
 
     ClickerScene::ClickerScene() : Scene("ClickerScene")
     {
-        GameObject* cookieObj = CreateGameObject("Cookie");
-        cookieObj->SetPosition(Maths::Vector2f(500.f, 300.f));
+        auto* assets = Engine::GetInstance()->GetModuleManager()
+            ->GetModule<AssetsModule>();
+
+        auto* cookieObj = CreateGameObject("Cookie");
+        cookieObj->SetPosition({ 500.f, 325.f });
         auto* clicker = cookieObj->CreateComponent<ClickerComponent>();
 
-        GameObject* autoObj = CreateGameObject("AutoClicker");
-        auto* autoClicker = autoObj->CreateComponent<AutoClickerComponent>();
-        autoClicker->clickerRef = clicker;
+        if (assets)
+        {
+            clicker->targetTexture = assets->LoadAsset<Texture>("clk_target.png");
+            clicker->coinTexture = assets->LoadAsset<Texture>("clk_coin.png");
+        }
 
-        GameObject* hudObj = CreateGameObject("ClickerHUD");
-        hudObj->CreateComponent<ClickerHUD>();
+        CreateGameObject("ClickerHUD")->CreateComponent<ClickerHUD>();
     }
 }
