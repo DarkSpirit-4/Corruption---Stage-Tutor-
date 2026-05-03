@@ -19,6 +19,7 @@ namespace TopDown {
         float    speed = 55.f;
         int      score = 2000;
         Texture* texture = nullptr;
+        Texture* textureMachine = nullptr; 
         TDSMap* mapRef = nullptr;
 
         bool IsDead() const { return phase == BossPhase::Dead; }

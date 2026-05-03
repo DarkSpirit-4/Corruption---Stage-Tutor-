@@ -15,6 +15,9 @@ namespace TopDown {
     class TDSEnemy : public Component
     {
     public:
+        Texture* texture = nullptr; 
+        Texture* textureHold = nullptr;  
+
         float         hp = 8.f;
         float         maxHp = 8.f;
         float         speed = 80.f;
@@ -24,7 +27,6 @@ namespace TopDown {
         float attackRange = 200.f;
 
         TDSEnemyType  type = TDSEnemyType::Chaser;
-        Texture* texture = nullptr;
         TDSMap* mapRef = nullptr;
 
         // Spawn context

@@ -399,6 +399,12 @@ namespace TopDown {
         if (dead || done) return;
         Maths::Vector2f pos = GetOwner()->GetPosition();
 
+
+        Texture* activeTex = texture;
+        if (textureHold && (state == EnemyState::Chase || state == EnemyState::Attack))
+            activeTex = textureHold;
+
+
         // Couleur selon type
         sf::Color baseColor =
             type == TDSEnemyType::Chaser ? sf::Color(220, 60, 60) :
@@ -410,15 +416,15 @@ namespace TopDown {
         if (hitFlash > 0.f)
             baseColor = sf::Color(255, 255, 255);
 
-        if (texture)
+        if (activeTex)
         {
-            const sf::Texture& tex = texture->GetTexture();
+            const sf::Texture& tex = activeTex  ->GetTexture();
             sf::Sprite sprite(tex);
             sprite.setOrigin({ tex.getSize().x / 2.f, tex.getSize().y / 2.f });
             sprite.setPosition({ pos.x, pos.y });
             float s = (radius * 2.f) / static_cast<float>(tex.getSize().x);
             sprite.setScale({ s, s });
-            sprite.setRotation(sf::degrees(angle + 90.f));
+           sprite.setRotation(sf::degrees(angle - 90.f)); 
             sprite.setColor(hitFlash > 0.f ? sf::Color(255, 180, 180) : sf::Color::White);
             window->draw(sprite);
         }

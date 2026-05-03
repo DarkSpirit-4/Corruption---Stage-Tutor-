@@ -134,18 +134,22 @@ namespace TopDown {
         waves.push_back(w3);
     }
 
-    // ─── Start ──────────────────────────────────────────────────────────────
 
     void TDSWaveManager::Start()
     {
         BuildWaves();
         TDSGameState::Get().wave = 1;
 
-        auto* assets = Engine::GetInstance()->GetModuleManager()
-            ->GetModule<AssetsModule>();
-        enemyTex = assets->LoadAsset<Texture>("enemy.png");
+        auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
 
-        // Récupère la map
+        // Charge toutes les textures nécessaires
+        texStand = assets->LoadAsset<Texture>("manRed_stand.png");
+        texHold = assets->LoadAsset<Texture>("manRed_hold.png");
+        texSoldier = assets->LoadAsset<Texture>("soldier1_stand.png");
+        texSoldierGun = assets->LoadAsset<Texture>("soldier1_gun.png");
+        texBossStand = assets->LoadAsset<Texture>("robot1_stand.png");
+        texBossMachine = assets->LoadAsset<Texture>("hitman1_machine.png");
+
         Scene* scene = GetOwner()->GetScene();
         for (const auto& go : scene->GetGameObjects())
         {
@@ -251,7 +255,6 @@ namespace TopDown {
         }
     }
 
-    // ─── Present ────────────────────────────────────────────────────────────
 
     void TDSWaveManager::Present()
     {
@@ -263,15 +266,17 @@ namespace TopDown {
             auto* map = mapRef;
             class Texture* etex = enemyTex;
 
-            TowerDefence::SpawnQueue::Get().Push([scene, map, etex]()
+            TowerDefence::SpawnQueue::Get().Push([scene, map,
+                tb = texBossStand, tbm = texBossMachine]()
                 {
-                    // Centre de la map
                     auto* obj = scene->CreateGameObject("Boss");
-                    obj->SetPosition({ 960.f, 960.f });
+                    obj->SetPosition(Maths::Vector2f(960.f, 960.f));
                     auto* boss = obj->CreateComponent<TDSBoss>();
                     boss->mapRef = map;
-                    boss->texture = etex;
+                    boss->texture = tb;  
+                    boss->textureMachine = tbm;  
                 });
+
             return;
         }
 
@@ -290,43 +295,46 @@ namespace TopDown {
         class Texture* etex = enemyTex;
 
         static int eid = 0;
-        TowerDefence::SpawnQueue::Get().Push([scene, sp, map, etex, eid_val = eid++]()
-            {
-                auto* obj = scene->CreateGameObject("Enemy_" + std::to_string(eid_val));
-                obj->SetPosition({ sp.x, sp.y });
 
+        TowerDefence::SpawnQueue::Get().Push([scene, sp, map, ts = texStand, th = texHold, tsol = texSoldier, tsolg = texSoldierGun,
+            eid_val = eid++]() {
+
+                auto* obj = scene->CreateGameObject("Enemy_" + std::to_string(eid_val));
+                obj->SetPosition(Maths::Vector2f(sp.x, sp.y));
                 auto* e = obj->CreateComponent<TDSEnemy>();
                 e->type = sp.type;
                 e->hp = sp.hp;
                 e->maxHp = sp.hp;
                 e->speed = sp.speed;
-                e->radius = (sp.type == TDSEnemyType::Tank) ? 28.f : 20.f;
-                e->score = (sp.type == TDSEnemyType::Tank) ? 300 :
-                    (sp.type == TDSEnemyType::Shooter) ? 150 :
-                    (sp.type == TDSEnemyType::Patrol) ? 120 : 100;
-                e->texture = etex;
                 e->mapRef = map;
                 e->spawnedInHouse = sp.inHouse;
 
-                // Portées selon type
-                switch (sp.type)
+                // Assign textures selon le type
+                if (sp.type == TDSEnemyType::Chaser || sp.type == TDSEnemyType::Tank)
                 {
+                    e->texture = ts;    // manRed_stand   → Idle/Patrol
+                    e->textureHold = th;    // manRed_hold    → Chase/Attack
+                    e->radius = (sp.type == TDSEnemyType::Tank) ? 28.f : 20.f;
+                }
+                else  // Shooter / Patrol
+                {
+                    e->texture = tsol;   // soldier1_stand → Idle
+                    e->textureHold = tsolg;  // soldier1_gun   → Chase/Attack
+                    e->radius = 20.f;
+                }
+
+                e->score = (sp.type == TDSEnemyType::Tank) ? 300 :
+                    (sp.type == TDSEnemyType::Shooter) ? 150 :
+                    (sp.type == TDSEnemyType::Patrol) ? 120 : 100;
+
+                switch (sp.type) {
                 case TDSEnemyType::Chaser:
-                    e->detectionRange = 300.f;
-                    e->attackRange = 35.f;
-                    break;
+                    e->detectionRange = 300.f; e->attackRange = 35.f; break;
                 case TDSEnemyType::Patrol:
-                    e->detectionRange = 250.f;
-                    e->attackRange = 190.f;
-                    break;
-                case TDSEnemyType::Shooter:
-                case TDSEnemyType::Tank:
+                    e->detectionRange = 250.f; e->attackRange = 190.f; break;
                 default:
-                    e->detectionRange = 340.f;
-                    e->attackRange = 210.f;
-                    break;
+                    e->detectionRange = 340.f; e->attackRange = 210.f; break;
                 }
             });
     }
-
 }

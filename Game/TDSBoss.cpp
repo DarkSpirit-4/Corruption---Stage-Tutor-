@@ -249,20 +249,40 @@ namespace TopDown {
         if (done || phase == BossPhase::Dead) return;
         Maths::Vector2f pos = GetOwner()->GetPosition();
 
-        // Corps
-        sf::Color col = (phase == BossPhase::Phase1)
-            ? sf::Color(180, 0, 180)
-            : sf::Color(255, 50, 50);
+        // Texture active selon la phase
+        Texture* activeTex = (phase == BossPhase::Phase2 && textureMachine)
+            ? textureMachine : texture;
 
-        sf::CircleShape body(radius);
-        body.setOrigin({ radius, radius });
-        body.setPosition({ pos.x, pos.y });
-        body.setFillColor(col);
-        body.setOutlineColor(sf::Color::White);
-        body.setOutlineThickness(3.f);
-        window->draw(body);
+        if (activeTex)
+        {
+            const sf::Texture& tex = activeTex->GetTexture();
+            sf::Sprite sprite(tex);
+            sprite.setOrigin({ tex.getSize().x / 2.f, tex.getSize().y / 2.f });
+            sprite.setPosition({ pos.x, pos.y });
+            float s = (radius * 2.f) / static_cast<float>(tex.getSize().x);
+            sprite.setScale({ s, s });
+            sprite.setRotation(sf::degrees(angle - 90.f));
+            // Flash rouge en phase 2
+            sprite.setColor(phase == BossPhase::Phase2
+                ? sf::Color(255, 180, 180)
+                : sf::Color::White);
+            window->draw(sprite);
+        }
+        else
+        {
+            // Fallback cercle
+            sf::Color col = (phase == BossPhase::Phase1)
+                ? sf::Color(180, 0, 180) : sf::Color(255, 50, 50);
+            sf::CircleShape body(radius);
+            body.setOrigin({ radius, radius });
+            body.setPosition({ pos.x, pos.y });
+            body.setFillColor(col);
+            body.setOutlineColor(sf::Color::White);
+            body.setOutlineThickness(3.f);
+            window->draw(body);
+        }
 
-        // "BOSS" clignotant en phase 2
+        // Anneau clignotant en phase 2
         if (phase == BossPhase::Phase2 && static_cast<int>(shootTimer * 4) % 2 == 0)
         {
             sf::CircleShape ring(radius + 8.f);
@@ -274,7 +294,7 @@ namespace TopDown {
             window->draw(ring);
         }
 
-        // Barre de vie (grande)
+        // Barre de vie
         float barW = radius * 4.f;
         float barX = pos.x - barW * 0.5f;
         float barY = pos.y - radius - 18.f;

@@ -23,6 +23,15 @@ namespace TopDown {
         void Present()        override;
 
     private:
+
+        Texture* texStand = nullptr;
+        Texture* texHold = nullptr;
+        Texture* texSoldier = nullptr;
+        Texture* texSoldierGun = nullptr;
+        Texture* texBossStand = nullptr; 
+        Texture* texBossMachine = nullptr;   
+
+
         void BuildWaves();
         bool AllEnemiesAndBossDead() const;
 
