@@ -424,7 +424,7 @@ namespace TopDown {
             sprite.setPosition({ pos.x, pos.y });
             float s = (radius * 2.f) / static_cast<float>(tex.getSize().x);
             sprite.setScale({ s, s });
-           sprite.setRotation(sf::degrees(angle - 90.f)); 
+           sprite.setRotation(sf::degrees(angle)); 
             sprite.setColor(hitFlash > 0.f ? sf::Color(255, 180, 180) : sf::Color::White);
             window->draw(sprite);
         }

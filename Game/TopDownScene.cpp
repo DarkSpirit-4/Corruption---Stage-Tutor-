@@ -32,7 +32,7 @@ namespace TopDown {
         auto* mapComp = CreateGameObject("Map")->CreateComponent<TDSMap>();
 
         // Joueur
-        auto* pTex = assets ? assets->LoadAsset<Texture>("player.png") : nullptr;
+        auto* pTex = assets ? assets->LoadAsset<Texture>("hitman1_gun.png") : nullptr;
         auto* pObj = CreateGameObject("Player");
         auto* player = pObj->CreateComponent<TDSPlayer>();
         player->mapRef = mapComp;

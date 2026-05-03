@@ -245,7 +245,7 @@ namespace TopDown {
             sprite.setPosition({ pos.x, pos.y });
             float s = (radius * 2.5f) / static_cast<float>(sz.x);
             sprite.setScale({ s, s });
-            sprite.setRotation(sf::degrees(angle - 90.f));
+            sprite.setRotation(sf::degrees(angle));
             window->draw(sprite);
         }
         else

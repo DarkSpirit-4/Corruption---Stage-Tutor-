@@ -21,13 +21,11 @@ namespace TopDown {
             done = true;
         }
 
-        // Collision avec les murs
+        // Dans Update(), remplacer le bloc collision mur :
         if (!done && mapRef)
         {
-            if (!mapRef->IsWalkable(pos.x, pos.y))
-            {
+            if (!mapRef->IsWalkable(pos.x, pos.y) && !mapRef->IsWater(pos.x, pos.y))
                 done = true;
-            }
         }
     }
 

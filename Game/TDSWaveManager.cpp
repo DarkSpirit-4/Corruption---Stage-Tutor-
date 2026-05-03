@@ -17,37 +17,23 @@ namespace TopDown {
 
     // ─── Points de spawn ────────────────────────────────────────────────────
 
-    static const Maths::Vector2f CORRIDOR_SPAWNS[] = {
-        {  128.f,  128.f }, {  448.f,  128.f }, {  768.f,  128.f },
-        { 1088.f,  128.f }, { 1408.f,  128.f },
-        {  128.f,  448.f }, {  448.f,  448.f }, {  768.f,  448.f },
-        { 1088.f,  448.f }, { 1408.f,  448.f },
-        {  128.f,  768.f }, {  448.f,  768.f }, {  768.f,  768.f },
-        { 1088.f,  768.f }, { 1408.f,  768.f },
-        {  128.f, 1088.f }, {  448.f, 1088.f }, {  768.f, 1088.f },
-        { 1088.f, 1088.f }, { 1408.f, 1088.f },
-    };
-    static constexpr int NB_CORRIDOR = 20;
-
-    static const Maths::Vector2f HOUSE_SPAWNS[] = {
-        {  230.f,  310.f }, {  310.f,  310.f }, {  350.f,  280.f },
-        {  750.f,  310.f }, {  830.f,  310.f }, {  870.f,  280.f },
-        {  230.f,  700.f }, {  310.f,  700.f }, {  350.f,  740.f },
-        {  750.f,  700.f }, {  830.f,  700.f }, {  870.f,  740.f },
-        {  650.f, 1400.f }, {  750.f, 1400.f }, {  850.f, 1400.f },
-        {  230.f, 1100.f }, {  310.f, 1100.f },
-    };
-    static constexpr int NB_HOUSE = 17;
-
-    // ─── Helper ─────────────────────────────────────────────────────────────
-
-    static Maths::Vector2f RandCorridor()
+    static Maths::Vector2f RandSpawnFromMap(const TDSMap* map, TDSZoneType zone)
     {
-        return CORRIDOR_SPAWNS[std::rand() % NB_CORRIDOR];
-    }
-    static Maths::Vector2f RandHouse()
-    {
-        return HOUSE_SPAWNS[std::rand() % NB_HOUSE];
+        const auto& points = map->GetSpawnPoints();
+        // Filtre par type de zone
+        std::vector<const TDSSpawnPoint*> filtered;
+        for (const auto& sp : points)
+            if (sp.zone == zone)
+                filtered.push_back(&sp);
+
+        if (filtered.empty())
+        {
+            // Fallback : n'importe quel point walkable
+            if (!points.empty())
+                return points[std::rand() % points.size()].position;
+            return { 200.f, 200.f };
+        }
+        return filtered[std::rand() % filtered.size()]->position;
     }
 
     // ─── BuildWaves ─────────────────────────────────────────────────────────
@@ -56,80 +42,67 @@ namespace TopDown {
     {
         std::srand(static_cast<unsigned>(std::time(nullptr)));
 
-        // ── Vague 1 : 10 ennemis ──────────────────────────────────────────
-        // Chasers couloirs + Patrol couloirs + 2 Shooters maison
+        // Vague 1
         std::vector<EnemySpawn> w1;
-        for (int i = 0; i < 5; i++)
-        {
-            auto sp = RandCorridor();
-            w1.push_back({ sp.x, sp.y, TDSEnemyType::Chaser, 2.f, 90.f, false });
+        for (int i = 0; i < 5; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w1.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  2.f,  90.f, false });
         }
-        for (int i = 0; i < 3; i++)
-        {
-            auto sp = RandCorridor();
-            w1.push_back({ sp.x, sp.y, TDSEnemyType::Patrol, 2.f, 70.f, false });
+        for (int i = 0; i < 3; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w1.push_back({ sp.x, sp.y, TDSEnemyType::Patrol,  2.f,  70.f, false });
         }
-        for (int i = 0; i < 2; i++)
-        {
-            auto sp = RandHouse();
-            w1.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 3.f, 50.f, true });
+        for (int i = 0; i < 2; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
+            w1.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 3.f,  50.f, true });
         }
         waves.push_back(w1);
 
-        // ── Vague 2 : 15 ennemis ──────────────────────────────────────────
-        // Chasers rapides + Shooters maison + Patrol + 1 Tank couloir
+        // Vague 2
         std::vector<EnemySpawn> w2;
-        for (int i = 0; i < 6; i++)
-        {
-            auto sp = RandCorridor();
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Chaser, 3.f, 110.f, false });
+        for (int i = 0; i < 6; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  3.f, 110.f, false });
         }
-        for (int i = 0; i < 4; i++)
-        {
-            auto sp = RandHouse();
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 4.f, 50.f, true });
+        for (int i = 0; i < 4; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 4.f,  50.f, true });
         }
-        for (int i = 0; i < 3; i++)
-        {
-            auto sp = RandCorridor();
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Patrol, 3.f, 80.f, false });
+        for (int i = 0; i < 3; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Patrol,  3.f,  80.f, false });
         }
         {
-            auto sp = RandCorridor();
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Tank, 10.f, 35.f, false });
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Tank,   10.f,  35.f, false });
         }
         {
-            auto sp = RandHouse();
-            w2.push_back({ sp.x, sp.y, TDSEnemyType::Tank, 10.f, 30.f, true });
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
+            w2.push_back({ sp.x, sp.y, TDSEnemyType::Tank,   10.f,  30.f, true });
         }
         waves.push_back(w2);
 
-        // ── Vague 3 : 20 ennemis + BOSS ───────────────────────────────────
+        // Vague 3
         std::vector<EnemySpawn> w3;
-        for (int i = 0; i < 7; i++)
-        {
-            auto sp = RandCorridor();
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Chaser, 4.f, 120.f, false });
+        for (int i = 0; i < 7; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Chaser,  4.f, 120.f, false });
         }
-        for (int i = 0; i < 5; i++)
-        {
-            auto sp = RandHouse();
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 5.f, 55.f, true });
+        for (int i = 0; i < 5; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Shooter, 5.f,  55.f, true });
         }
-        for (int i = 0; i < 4; i++)
-        {
-            auto sp = RandCorridor();
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Patrol, 4.f, 90.f, false });
+        for (int i = 0; i < 4; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Patrol,  4.f,  90.f, false });
         }
-        for (int i = 0; i < 2; i++)
-        {
-            auto sp = RandCorridor();
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Tank, 14.f, 38.f, false });
+        for (int i = 0; i < 2; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Corridor);
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Tank,   14.f,  38.f, false });
         }
-        for (int i = 0; i < 2; i++)
-        {
-            auto sp = RandHouse();
-            w3.push_back({ sp.x, sp.y, TDSEnemyType::Tank, 12.f, 32.f, true });
+        for (int i = 0; i < 2; i++) {
+            auto sp = RandSpawnFromMap(mapRef, TDSZoneType::Room);
+            w3.push_back({ sp.x, sp.y, TDSEnemyType::Tank,   12.f,  32.f, true });
         }
         waves.push_back(w3);
     }
@@ -137,25 +110,24 @@ namespace TopDown {
 
     void TDSWaveManager::Start()
     {
-        BuildWaves();
-        TDSGameState::Get().wave = 1;
-
-        auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
-
-        // Charge toutes les textures nécessaires
-        texStand = assets->LoadAsset<Texture>("manRed_stand.png");
-        texHold = assets->LoadAsset<Texture>("manRed_hold.png");
-        texSoldier = assets->LoadAsset<Texture>("soldier1_stand.png");
-        texSoldierGun = assets->LoadAsset<Texture>("soldier1_gun.png");
-        texBossStand = assets->LoadAsset<Texture>("robot1_stand.png");
-        texBossMachine = assets->LoadAsset<Texture>("hitman1_machine.png");
-
+        // Récupérer la map EN PREMIER, avant BuildWaves
         Scene* scene = GetOwner()->GetScene();
         for (const auto& go : scene->GetGameObjects())
         {
             mapRef = go->GetComponent<TDSMap>();
             if (mapRef) break;
         }
+
+        BuildWaves();  // mapRef est dispo ici
+        TDSGameState::Get().wave = 1;
+
+        auto* assets = Engine::GetInstance()->GetModuleManager()->GetModule<AssetsModule>();
+        texStand = assets->LoadAsset<Texture>("manRed_stand.png");
+        texHold = assets->LoadAsset<Texture>("manRed_hold.png");
+        texSoldier = assets->LoadAsset<Texture>("soldier1_stand.png");
+        texSoldierGun = assets->LoadAsset<Texture>("soldier1_gun.png");
+        texBossStand = assets->LoadAsset<Texture>("robot1_gun.png");
+        texBossMachine = assets->LoadAsset<Texture>("robot1_machine.png");
     }
 
     // ─── AllEnemiesAndBossDead ───────────────────────────────────────────────
