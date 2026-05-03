@@ -22,7 +22,7 @@ namespace TowerDefence {
     void WaveManager::Update(float dt)
     {
         if (!started || allWavesDone) return;
-        if (GameState::Get().gameOver) return;
+        if (GameState::Get().gameOver)  return;
 
         GameState::Get().currentWave = currentWave;
 
@@ -62,6 +62,7 @@ namespace TowerDefence {
 
     void WaveManager::Present()
     {
+        // Victoire
         if (allWavesDone && !GameState::Get().gameOver && !GameState::Get().victory)
         {
             Scene* scene = GetOwner()->GetScene();
@@ -71,15 +72,12 @@ namespace TowerDefence {
                 auto* enemy = go->GetComponent<EnemyComponent>();
                 if (enemy && !enemy->IsDead() && !enemy->IsFinished())
                 {
-                    anyAlive = true;
-                    break;
+                    anyAlive = true; break;
                 }
             }
-            if (!anyAlive)
-                GameState::Get().victory = true;
+            if (!anyAlive) GameState::Get().victory = true;
         }
 
-        // Spawn des ennemis en attente
         while (pendingSpawns > 0)
         {
             pendingSpawns--;
@@ -87,8 +85,8 @@ namespace TowerDefence {
             auto        path = enemyPath;
             float       cs = cellSize;
             int         wave = currentWave;
-            static int  enemyId = 0;
-            std::string name = "Enemy_" + std::to_string(enemyId++);
+            static int  eid = 0;
+            std::string name = "Enemy_" + std::to_string(eid++);
 
             SpawnQueue::Get().Push([scene, path, cs, name, wave]()
                 {
@@ -96,13 +94,14 @@ namespace TowerDefence {
                     auto* enemy = obj->CreateComponent<EnemyComponent>();
                     enemy->SetPath(path, cs);
 
-                    float hpScale = 1.f + (wave - 1) * 0.75f;
-                    float speedScale = 1.f + (wave - 1) * 0.2f;
-                    int   reward = 25 * wave;
-
-                    enemy->SetStats(100.f * hpScale, 120.f * speedScale, reward);
+                    // Scaling progressif sur 5 vagues
+                    float hpScale = 1.f + (wave - 1) * 0.6f;
+                    float speedScale = 1.f + (wave - 1) * 0.15f;
+                    int   reward = 20 + wave * 10;
+                    enemy->SetStats(100.f * hpScale, 110.f * speedScale, reward);
                 });
         }
     }
- void WaveManager::SpawnEnemy(){}
+
+    void WaveManager::SpawnEnemy() {}
 }

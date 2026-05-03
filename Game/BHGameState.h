@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 namespace BulletHell {
 
@@ -15,6 +16,7 @@ namespace BulletHell {
         int   wave = 1;
         bool  gameOver = false;
         bool  victory = false;
+        float phaseTimer = 0.f;  
 
         void Reset()
         {
@@ -23,7 +25,7 @@ namespace BulletHell {
             wave = 1;
             gameOver = false;
             victory = false;
+            phaseTimer = 20.f;
         }
     };
-
 }
