@@ -35,7 +35,7 @@ namespace TopDown {
         float     shootTimer = 0.f;
         float     moveTimer = 0.f;
         float     angle = 0.f;
-        float     orbitAngle = 0.f;  // pour les tirs en spirale
+        float     orbitAngle = 0.f;  
         bool      done = false;
 
         Maths::Vector2f targetPos;
