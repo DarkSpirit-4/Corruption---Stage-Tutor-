@@ -16,19 +16,31 @@ namespace TopDown {
 
     void TDSHUD::Start()
     {
-        fontLoaded = font.openFromFile("C:/Windows/Fonts/arial.ttf");
-        if (!fontLoaded) fontLoaded = font.openFromFile("arial.ttf");
+        static sf::Font sharedFont;
+        static bool loaded = false;
+        if (!loaded)
+        {
+            const char* paths[] = {
+                "C:/Windows/Fonts/arial.ttf",
+                "C:/Windows/Fonts/segoeui.ttf",
+                "C:/Windows/Fonts/tahoma.ttf",
+                nullptr
+            };
+            for (int i = 0; paths[i]; ++i)
+                if (sharedFont.openFromFile(paths[i])) { loaded = true; break; }
+        }
+        if (loaded) { fontPtr = &sharedFont; fontLoaded = true; }
     }
 
     void TDSHUD::DrawText(sf::RenderWindow* w, const std::string& txt,
         float x, float y, unsigned sz, sf::Color col)
     {
         if (!fontLoaded) return;
-        sf::Text shadow(font, txt, sz);
+        sf::Text shadow(*fontPtr, txt, sz);
         shadow.setFillColor(sf::Color(0, 0, 0, 160));
         shadow.setPosition({ x + 2.f, y + 2.f });
         w->draw(shadow);
-        sf::Text t(font, txt, sz);
+        sf::Text t(*fontPtr, txt, sz);
         t.setFillColor(col);
         t.setPosition({ x, y });
         w->draw(t);

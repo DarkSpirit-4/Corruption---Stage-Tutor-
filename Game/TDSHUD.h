@@ -11,8 +11,9 @@ namespace TopDown {
         void Render(sf::RenderWindow* window) override;
 
     private:
-        sf::Font font;
+        sf::Font* fontPtr = nullptr;
         bool     fontLoaded = false;
+
         void DrawText(sf::RenderWindow* w, const std::string& txt,
             float x, float y, unsigned sz, sf::Color col);
     };

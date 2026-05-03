@@ -50,7 +50,7 @@ namespace TopDown {
 
     void TopDownScene::Update(const float dt) const
     {
-        TowerDefence::SpawnQueue::Get().Flush();
+      //  TowerDefence::SpawnQueue::Get().Flush();
         Scene::Update(dt);
 
         // Caméra suit le joueur
