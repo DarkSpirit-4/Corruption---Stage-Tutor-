@@ -1,15 +1,19 @@
 #pragma once
 #include "Core/Component.h"
 
-enum class ButtonTarget { TowerDefense, BulletHell, Match3, BulletHell2, TowerDefense2, Clicker2, Clicker, TopDown };
+enum class ButtonTarget
+{
+    Play,
+    Options,
+    Quit,
+    BackToMenu
+};
 
 class ButtonComponent : public Component
 {
 public:
-    void Update(float dt) override;
+    void Update(float _delta_time) override;
     void OnClick();
 
-    ButtonTarget target = ButtonTarget::TowerDefense;
-
-    sf::FloatRect bounds;
+    ButtonTarget target = ButtonTarget::Play;
 };

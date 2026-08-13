@@ -6,6 +6,7 @@
 #include "Modules/SceneModule.h"
 #include "Modules/TimeModule.h"
 #include "Modules/WindowModule.h"
+#include "Modules/AudioModule.h"
 
 ModuleManager::~ModuleManager()
 {
@@ -20,6 +21,7 @@ void ModuleManager::CreateDefaultModules()
     CreateModule<ImGuiModule>();
     CreateModule<WindowModule>();
     CreateModule<AssetsModule>();
+    CreateModule<AudioModule>();
     CreateModule<SceneModule>();
 }
 

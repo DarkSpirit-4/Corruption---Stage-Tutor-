@@ -1,33 +1,34 @@
 #include "ButtonComponent.h"
+
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Window/Mouse.hpp>
+
 #include "Engine.h"
+#include "ModuleManager.h"
 #include "Modules/SceneModule.h"
 #include "Modules/WindowModule.h"
-#include "ModuleManager.h"
 #include "Modules/InputModule.h"
+#include "Modules/AudioModule.h"
 #include "Core/GameObject.h"
 
-#include "TowerDefenseScene.h"
-#include "TowerDefense2Scene.h"
-#include "BulletHellSceneS.h"
-#include "Match3Scene.h"
-#include "BulletHell2Scene.h"
-#include "Clicker2Scene.h"
-#include "ClickerScene.h"
-#include "TopDownScene.h"
+#include "GameScene.h"
+#include "MenuScene.h"
+#include "OptionsScene.h"
 
 void ButtonComponent::Update(const float _delta_time)
 {
-    Maths::Vector2i mousePosI = InputModule::GetMousePosition();
-    sf::Vector2f mousePosF(static_cast<float>(mousePosI.x), static_cast<float>(mousePosI.y));
+    const Maths::Vector2i mouse_pos_i = InputModule::GetMousePosition();
+    const sf::Vector2f mouse_pos_f(static_cast<float>(mouse_pos_i.x), static_cast<float>(mouse_pos_i.y));
 
-    sf::Vector2f pos(GetOwner()->GetPosition().x, GetOwner()->GetPosition().y);
-    sf::Vector2f size(GetOwner()->GetScale().x, GetOwner()->GetScale().y);
+    const GameObject* owner = GetOwner();
+    const sf::Vector2f position(owner->GetPosition().x, owner->GetPosition().y);
+    const sf::Vector2f size(owner->GetScale().x, owner->GetScale().y);
 
-    sf::FloatRect bounds(pos, size);
+    const sf::FloatRect bounds(position, size);
 
     if (InputModule::GetMouseButtonDown(sf::Mouse::Button::Left))
     {
-        if (bounds.contains(mousePosF))
+        if (bounds.contains(mouse_pos_f))
         {
             OnClick();
         }
@@ -36,80 +37,49 @@ void ButtonComponent::Update(const float _delta_time)
 
 void ButtonComponent::OnClick()
 {
-    auto* mm = Engine::GetInstance()->GetModuleManager();
-    auto* sceneModule = mm->GetModule<SceneModule>();
-    auto* windowModule = mm->GetModule<WindowModule>();
+    auto* module_manager = Engine::GetInstance()->GetModuleManager();
+    auto* scene_module = module_manager->GetModule<SceneModule>();
+    auto* window_module = module_manager->GetModule<WindowModule>();
 
-    if (!sceneModule || !windowModule) return;
+    if (!scene_module || !window_module)
+        return;
 
-    if (target == ButtonTarget::TowerDefense2)
+    switch (target)
     {
-        windowModule->SetSize(Maths::Vector2u(900, 800));
+    case ButtonTarget::Play:
+    {
+        window_module->SetSize(Maths::Vector2u(800, 800));
 
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
+        if (sf::RenderWindow* sf_window = window_module->GetWindow())
         {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 900.f, 800.f })));
+            sf_window->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 800.f, 800.f })));
         }
 
-        sceneModule->SetScene<TowerDefense2::TowerDefense2Scene>();
+        if (AudioModule* audio = module_manager->GetModule<AudioModule>())
+        {
+            audio->PlayMusic("MainTheme.wav", 50.f, true);
+        }
+
+        scene_module->SetScene<GameScene>();
+        break;
     }
-    else if (target == ButtonTarget::BulletHell2)
+    case ButtonTarget::Options:
+        scene_module->SetScene<OptionsScene>();
+        break;
+    case ButtonTarget::Quit:
+        Engine::GetInstance()->RequestQuit();
+        break;
+    case ButtonTarget::BackToMenu:
     {
-        windowModule->SetSize(Maths::Vector2u(800, 800));
+        window_module->SetSize(Maths::Vector2u(1000, 650));
 
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
+        if (sf::RenderWindow* sf_window = window_module->GetWindow())
         {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 800.f, 800.f })));
+            sf_window->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 650.f })));
         }
 
-        sceneModule->SetScene<BulletHell2::BulletHell2Scene>();
+        scene_module->SetScene<MenuScene>();
+        break;
     }
-
-    else if (target == ButtonTarget::Clicker2)
-    {
-        windowModule->SetSize(Maths::Vector2u(700, 700));
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
-        {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 700.f, 700.f })));
-        }
-        sceneModule->SetScene<Clicker2::Clicker2Scene>();
-    }
-
-    else if (target == ButtonTarget::Clicker)
-    {
-        windowModule->SetSize(Maths::Vector2u(1000, 700));
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
-        {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 700.f })));
-        }
-        sceneModule->SetScene<Clicker::ClickerScene>();
-    }
-
-    else if (target == ButtonTarget::TopDown)
-    {
-        windowModule->SetSize(Maths::Vector2u(1000, 700));
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
-        {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 700.f })));
-        }
-        sceneModule->SetScene<TopDown::TopDownScene>();
-    }
-
-
-    else
-    {
-        windowModule->SetSize(Maths::Vector2u(1000, 650));
-
-        if (sf::RenderWindow* sfWin = windowModule->GetWindow())
-        {
-            sfWin->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, { 1000.f, 650.f })));
-        }
-
-        if (target == ButtonTarget::BulletHell)
-            sceneModule->SetScene<BulletHell::BulletHellSceneS>();
-        else if (target == ButtonTarget::Match3)
-            sceneModule->SetScene<Match3::Match3Scene>();
-        else
-            sceneModule->SetScene<TowerDefence::TowerDefenseScene>();
     }
 }

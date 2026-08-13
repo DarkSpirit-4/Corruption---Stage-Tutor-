@@ -1,7 +1,6 @@
 #include "Engine.h"
-#include "SceneModule.h"
+#include "Modules/SceneModule.h"
 #include "MenuScene.h"
-#include "SpawnQueue.h"
 
 int main(const int _argc, const char** _argv)
 {
@@ -10,14 +9,9 @@ int main(const int _argc, const char** _argv)
 
     engine->GetModuleManager()
         ->GetModule<SceneModule>()
-        ->onPresent = []() {
-        TowerDefence::SpawnQueue::Get().Flush();
-        };
-
-    engine->GetModuleManager()
-        ->GetModule<SceneModule>()
         ->SetScene<MenuScene>();
 
     engine->Run();
+
     return 0;
 }

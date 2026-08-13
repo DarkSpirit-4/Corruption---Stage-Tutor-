@@ -70,7 +70,7 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)lib\Debug;$(SolutionDir)lib;$(ProjectDir)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>sfml-graphics-s-d.lib;sfml-window-s-d.lib;sfml-system-s-d.lib;opengl32.lib;freetype.lib;winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>sfml-graphics-s-d.lib;sfml-window-s-d.lib;sfml-system-s-d.lib;sfml-audio-s-d.lib;flac.lib;ogg.lib;opengl32.lib;freetype.lib;vorbis.lib;vorbisenc.lib;vorbisfile.lib;winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -91,165 +91,74 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)lib\Debug;$(SolutionDir)lib;$(ProjectDir)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>sfml-graphics-s.lib;sfml-window-s.lib;sfml-system-s.lib;opengl32.lib;freetype.lib;winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>sfml-graphics-s.lib;sfml-window-s.lib;sfml-system-s.lib;sfml-audio.lib;opengl32.lib;freetype.lib;winmm.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="AutoClickerComponent.cpp" />
-    <ClCompile Include="BaseT.cpp" />
-    <ClCompile Include="BaseTowerComponent.cpp" />
-    <ClCompile Include="BH2_Asteroid.cpp" />
-    <ClCompile Include="BH2_AsteroidSpawner.cpp" />
-    <ClCompile Include="BH2_Bullet.cpp" />
-    <ClCompile Include="BH2_BulletHellSpawner.cpp" />
-    <ClCompile Include="BH2_Enemy.cpp" />
-    <ClCompile Include="BH2_EnemyShooter.cpp" />
-    <ClCompile Include="BH2_GameManager.cpp" />
-    <ClCompile Include="BH2_Health.cpp" />
-    <ClCompile Include="BH2_LaserTrap.cpp" />
-    <ClCompile Include="BH2_Shooter.cpp" />
-    <ClCompile Include="BHCollisionSystem.cpp" />
-    <ClCompile Include="BHGameState.cpp" />
-    <ClCompile Include="BHHUD.cpp" />
-    <ClCompile Include="BHWaveManager.cpp" />
-    <ClCompile Include="BulletS.cpp" />
-    <ClCompile Include="BulletT.cpp" />
-    <ClCompile Include="ButtonComponent.cpp" />
-    <ClCompile Include="CellType.cpp" />
-    <ClCompile Include="Clicker2HUD.cpp" />
-    <ClCompile Include="Clicker2Scene.cpp" />
-    <ClCompile Include="ClickerComponent.cpp" />
-    <ClCompile Include="ClickerGameState.cpp" />
-    <ClCompile Include="ClickerHUD.cpp" />
-    <ClCompile Include="ClickerScene.cpp" />
-    <ClCompile Include="Clicker2Logic.cpp" />
-    <ClCompile Include="EnemyComponent.cpp" />
-    <ClCompile Include="EnemyS.cpp" />
-    <ClCompile Include="EnemySpawnerT.cpp" />
-    <ClCompile Include="EnemyT.cpp" />
-    <ClCompile Include="GameState.cpp" />
-    <ClCompile Include="GemComponent.cpp" />
-    <ClCompile Include="GridRenderer.cpp" />
-    <ClCompile Include="HUDComponent.cpp" />
-    <ClCompile Include="include\Demo\Tile.cpp" />
-    <ClCompile Include="BulletHellSceneS.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="MapRenderer.cpp" />
-    <ClCompile Include="Match3GameState.cpp" />
-    <ClCompile Include="Match3HUDComponent.cpp" />
-    <ClCompile Include="Match3Scene.cpp" />
-    <ClCompile Include="MenuLabelComponent.cpp" />
-    <ClCompile Include="MenuScene.cpp" />
-    <ClCompile Include="PlacementComponent.cpp" />
-    <ClCompile Include="ProjectileComponent.cpp" />
-    <ClCompile Include="Scenes\Demo\DemoScene.cpp" />
-    <ClCompile Include="PlayerS.cpp" />
-    <ClCompile Include="SpawnFlusher.cpp" />
-    <ClCompile Include="SpawnQueue.cpp" />
-    <ClCompile Include="TDSBoss.cpp" />
-    <ClCompile Include="TD2GameState.cpp" />
-    <ClCompile Include="TD2HUD.cpp" />
-    <ClCompile Include="TDSBullet.cpp" />
-    <ClCompile Include="TDSCollision.cpp" />
-    <ClCompile Include="TDSDrop.cpp" />
-    <ClCompile Include="TDSEnemy.cpp" />
-    <ClCompile Include="TDSGameState.cpp" />
-    <ClCompile Include="TDSHUD.cpp" />
-    <ClCompile Include="TDSMap.cpp" />
-    <ClCompile Include="TDSParticle.cpp" />
-    <ClCompile Include="TDSPlayer.cpp" />
-    <ClCompile Include="TDSWaveManager.cpp" />
-    <ClCompile Include="TDSWeapon.cpp" />
-    <ClCompile Include="TopDownScene.cpp" />
-    <ClCompile Include="TowerComponent.cpp" />
-    <ClCompile Include="TowerDefense2Scene.cpp" />
-    <ClCompile Include="TowerDefenseScene.cpp" />
-    <ClCompile Include="TowerPlacementSystem.cpp" />
-    <ClCompile Include="TurretT.cpp" />
-    <ClCompile Include="WaveManager.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="AutoClickerComponent.h" />
-    <ClInclude Include="BaseT.h" />
-    <ClInclude Include="BaseTowerComponent.h" />
-    <ClInclude Include="BH2_Asteroid.h" />
-    <ClInclude Include="BH2_AsteroidSpawner.h" />
-    <ClInclude Include="BH2_Bullet.h" />
-    <ClInclude Include="BH2_BulletHellSpawner.h" />
-    <ClInclude Include="BH2_Enemy.h" />
-    <ClInclude Include="BH2_EnemyShooter.h" />
-    <ClInclude Include="BH2_GameManager.h" />
-    <ClInclude Include="BH2_Health.h" />
-    <ClInclude Include="BH2_LaserTrap.h" />
-    <ClInclude Include="BH2_Player.h" />
-    <ClInclude Include="BH2_Shooter.h" />
-    <ClInclude Include="BHCollisionSystem.h" />
-    <ClInclude Include="BHGameState.h" />
-    <ClInclude Include="BHHUD.h" />
-    <ClInclude Include="BHWaveManager.h" />
-    <ClInclude Include="BulletHell2Scene.h" />
-    <ClInclude Include="BulletS.h" />
-    <ClInclude Include="BulletT.h" />
-    <ClInclude Include="ButtonComponent.h" />
-    <ClInclude Include="CellType.h" />
-    <ClInclude Include="Clicker2HUD.h" />
-    <ClInclude Include="Clicker2Logic.h" />
-    <ClInclude Include="Clicker2Scene.h" />
-    <ClInclude Include="ClickerComponent.h" />
-    <ClInclude Include="ClickerGameState.h" />
-    <ClInclude Include="ClickerHUD.h" />
-    <ClInclude Include="ClickerScene.h" />
-    <ClInclude Include="EnemyComponent.h" />
-    <ClInclude Include="EnemyS.h" />
-    <ClInclude Include="EnemySpawnerT.h" />
-    <ClInclude Include="EnemyT.h" />
-    <ClInclude Include="GameState.h" />
-    <ClInclude Include="GemComponent.h" />
-    <ClInclude Include="GridRenderer.h" />
-    <ClInclude Include="HUDComponent.h" />
-    <ClInclude Include="include\Demo\Player.h" />
-    <ClInclude Include="include\Demo\Tile.h" />
-    <ClInclude Include="MapData.h" />
-    <ClInclude Include="MapRenderer.h" />
-    <ClInclude Include="Match3GameState.h" />
-    <ClInclude Include="Match3HUDComponent.h" />
-    <ClInclude Include="Match3Scene.h" />
-    <ClInclude Include="MenuLabelComponent.h" />
-    <ClInclude Include="MenuScene.h" />
-    <ClInclude Include="PlacementComponent.h" />
-    <ClInclude Include="ProjectileComponent.h" />
-    <ClInclude Include="Scenes\Demo\DemoScene.h" />
-    <ClInclude Include="BulletHellSceneS.h" />
-    <ClInclude Include="PlayerS.h" />
-    <ClInclude Include="SpawnFlusher.h" />
-    <ClInclude Include="SpawnQueue.h" />
-    <ClInclude Include="TDSBoss.h" />
-    <ClInclude Include="TD2GameState.h" />
-    <ClInclude Include="TD2HUD.h" />
-    <ClInclude Include="TD2WaveData.h" />
-    <ClInclude Include="TDSBullet.h" />
-    <ClInclude Include="TDSCollision.h" />
-    <ClInclude Include="TDSDrop.h" />
-    <ClInclude Include="TDSEnemy.h" />
-    <ClInclude Include="TDSGameState.h" />
-    <ClInclude Include="TDSHUD.h" />
-    <ClInclude Include="TDSMap.h" />
-    <ClInclude Include="TDSParticle.h" />
-    <ClInclude Include="TDSPlayer.h" />
-    <ClInclude Include="TDSWaveManager.h" />
-    <ClInclude Include="TDSWeapon.h" />
-    <ClInclude Include="TopDownScene.h" />
-    <ClInclude Include="TowerComponent.h" />
-    <ClInclude Include="TowerDefense2Scene.h" />
-    <ClInclude Include="TowerDefenseScene.h" />
-    <ClInclude Include="TowerPlacementSystem.h" />
-    <ClInclude Include="TurretT.h" />
-    <ClInclude Include="WaveManager.h" />
-  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Engine\Engine.vcxproj">
       <Project>{fae7003c-61cf-41e6-9b58-70e97d3f7878}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Background.h" />
+    <ClInclude Include="Boss.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="BulletSpawner.h" />
+    <ClInclude Include="ButtonComponent.h" />
+    <ClInclude Include="CorruptionGauge.h" />
+    <ClInclude Include="CorruptionOrb.h" />
+    <ClInclude Include="CorruptionUI.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="EnemySpawner.h" />
+    <ClInclude Include="GameOverScene.h" />
+    <ClInclude Include="GameScene.h" />
+    <ClInclude Include="GameSettings.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="Health.h" />
+    <ClInclude Include="HealthUI.h" />
+    <ClInclude Include="Laser.h" />
+    <ClInclude Include="LaserSpawner.h" />
+    <ClInclude Include="MenuScene.h" />
+    <ClInclude Include="OptionsScene.h" />
+    <ClInclude Include="OrbSpawner.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="RusherEnemy.h" />
+    <ClInclude Include="RusherSpawner.h" />
+    <ClInclude Include="Shooter.h" />
+    <ClInclude Include="ToggleButtonComponent.h" />
+    <ClInclude Include="VictoryScene.h" />
+    <ClInclude Include="ZoneManager.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Background.cpp" />
+    <ClCompile Include="Boss.cpp" />
+    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="BulletSpawner.cpp" />
+    <ClCompile Include="ButtonComponent.cpp" />
+    <ClCompile Include="CorruptionGauge.cpp" />
+    <ClCompile Include="CorruptionOrb.cpp" />
+    <ClCompile Include="CorruptionUI.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="EnemySpawner.cpp" />
+    <ClCompile Include="GameOverScene.cpp" />
+    <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="GameSettings.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="Health.cpp" />
+    <ClCompile Include="HealthUI.cpp" />
+    <ClCompile Include="Laser.cpp" />
+    <ClCompile Include="LaserSpawner.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MenuScene.cpp" />
+    <ClCompile Include="OptionsScene.cpp" />
+    <ClCompile Include="OrbSpawner.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="RusherEnemy.cpp" />
+    <ClCompile Include="RusherSpawner.cpp" />
+    <ClCompile Include="Shooter.cpp" />
+    <ClCompile Include="ToggleButtonComponent.cpp" />
+    <ClCompile Include="VictoryScene.cpp" />
+    <ClCompile Include="ZoneManager.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
